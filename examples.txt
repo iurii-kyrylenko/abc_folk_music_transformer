@@ -1,0 +1,111 @@
+--------
+X:3
+T:50_000
+M:4/4
+K:C
+|: ec (g/a/)g fa gd | e/f/g/a/g/ f e3/2 d/ | c>A A3/2 |]
+--------
+X:3
+T:100_000
+M:4/4
+K:C
+|: BEGE E2GEd | BEDE GABc | BEGB BEGE | 
+ GEDB, G,A,B,D :| edBA BAGA | Bdgd edBG | 
+ A2 BA G2 G2 :| d2 d2 d2 d2 | dcBA G2 G2 | 
+ GABc d3 e | fgag fa gf | edBA BGAB | G2 G2 G2 :|
+--------
+X:3
+T:200_000
+M:4/4
+K:C
+|: (A,2 |"C" C2) e>!fermata!d2 | c4- BG | B4- B2 |]
+--------
+X:3
+T:1_000_000
+M:4/4
+K:C
+|: GA | B2 B2 BcdB | A2 A2 ABcd | e2 e2 e2 fg | a2 a2 abag | f2 fe d2 d2 | e2 ed c2 c2 | A2 AB AGED | E2 E^F E2 D2 | G2 G^F G2 A2 | B2 A B c2 d2 | e2 c d e2 f2 | g a g f e2 f2 | d2 B2 A2 B2 | 
+ c B A2 G2 F2 | G2 A2 B2 c2 | d8 | A6 G2 | 
+ A8 | A8 | B4 A4 | A8 | G4 A4 | G8 | c8 | c4 B4 | A8 | B4 B4 ^c4 | d4 d4 =c4 | 
+ B2 B2 B2 cB A4 | c4 B4 A2 G2 | a4 f2 g2 a2 | g4 e4 | f4 d2 B2 c2 | d4 e4 | d4) d4 | e3 d e2 f2 | g3 a g2 f2 | g6 ag | (f2 f2) g2 e2 | c'6 ba | 
+ e2 e2 ^d2 e2 | g3 f3 e3 | e2 e2 d4 | d2 cB A2 G2 | 
+ G2 F2 G2 A2 | B4 E2 D2 | c2 d2 c2 B2 | AGFE D2 C2 | B2 A2 G2 F2 | G2 GG G2 A2 | B2 A2 G2 AB | G2 GA G2 z2 | B2 d2 gfed | 
+ BgdB gfed | cBAB cdef | g2 e2 e2 de | fedB A2 GA | BAGB AGFE | D2 G2 G2 :|
+--------
+X:3
+T:1_000_000
+M:4/4
+K:C
+|: uceec (c/B/A/G/) (G/F/E) | (F/G/A) (B/A/G/F/ | G2 G2 :: fg | 
+ a(g/f/ e2) e | cd e2 e | dBde dc | (B/c/d) (e/f/g) dg | Bd Gg dB (c/d/)e | dg (3fga gB (3Bcd | ec (3dcB cA (3Bcd | cB (3cBc A2 dc | (3BAG G2 ABBd | (3cBA AG A3 B | c2 BA Bcde | Bcde dBAG | ^F2 D2 D2 ||
+--------
+X:3
+T:Tune
+M:4/4
+K:C
+|: ag | fdAF GABG | AddA ceAAG | FAdA BAcA | d2 fd AdfA | d2 fd edBA | F2 AE DEFA | d2 (3ABA defd | 
+ B2 BA BdAF | D2 FA dAFA | BABd cBAF |1 
+ G2 BA BcdB :|2 G2 BA Bcde |: fedB Agfe |1 dBAF D2 EF :|2 dABA BE E2 ||
+-------- 
+X:3
+T:1_000_000
+M:4/4
+K:C
+|: [cA][cA][cA] [cA][cA] | [cA][BG] [AF]2 [cA][BG] |[M:12/8]"G" [dB]2 [BG] [BG]2 G | 
+"G" [BG]2 [cA] [cA]2 |"G" [BG]3 [BG][BG] |"D" [BG]3 [cA] [dB]2 [dB]2 | [cA] [dB]2 [dB]2 | [ec]3 | [cA] [dB] [ec] |"D" [fd]2 [dB] [dB] | 
+"A" [cA]2 [cA] [cA] :|2"A" [cA]2 [cA] [cA] [cA] || 
+"D" [dA] [dA] [dA] |] [dA] [dA] [dA] |"Dm" [AF] [dA] [dA] |"A7" [cA]/[dA]/[dB]/[ec]/ | 
+"D" [fd][dA] [dA]7 |"G" G/F/G/A/ B/c/B/A/ B/A/G/F/ |"C" E2 G2 E2 | C2 E2 G2 | C2 G2 C2 | G4 AG | F2 D2 z2 |]
+--------
+X:1
+T:1_000_000_ua_anthem_01
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"A7" A6 | AddF G2E2 |"D" D6"Bm" D2 |"Em" E4 E4 |"D" F4"Em" E4 | E4 EFGA |"D" D6"^fine" | 
+"G" d2 (B>d)"G" d2 BG |"Am" cAAA"Am" cAAA |"Am" eAAA"D" gAAA |"Am" eA A2"D" A2 dB |1"G" AB"C"cd"A" e2 cB :|2"G" AGFG ABAG |:"D" FAAB ABde | f2 fe d2 dB |"D" ABde fddf |"Em" ef e2 dBBA |"D" FAdF"A7" E4 |"D" fddf ed (3Bcd | AF DB AFEF | D2 FA dAFA | D2 FA ABde | fBBA BdcB | ABde fddg | fedc d2 cA :: BE E2 BEGE | BEGE BEGE | BEGE BEGE | BEGE BEGE | BEGE FGAd | BAGB ABce | 
+ ce e/e/e eBca | fece fcec | ce e/e/e eBca | ec B/c/B Be c2 | BA c2 z f e2 | e2 e/d/c Bd c2 | A2 z f e2 f (3afa | d2 z A d2 z A | c2 z A d2 ef | d2 z d cBcA | 
+ G2 z d cBAG | F2 z e dcBA | G4 G4 :|
+--------
+X:1
+T:1_000_000_ua_anthem_02
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|"Em" Bcdc B2B2"D" ABAG FGFE | 
+"B" D2F2"Em" E2 :: f2 |"Em" g2f2 e2d2"A" c2B2 |"D" A2d2 f2e2"A7" f2e2 |"D" dcdA F2d2 |"A" cdec A2c2 |"D" dcde fgfe | defd A2d2{c} BABd | ABcd e2 z2 :: g2 bg ageg | bgeg dBAG | 
+ A2 cA BG G2 | A2 cA defd | cAFA B2 cB | A2 EA d2 ed | cAAA cdec | A2 EA c2 dc | BGBc dBAG | A2 DA cAcA | dedc BAGB | A2 DA BAGB | A2 DA cdef | dg (3ggg dBAc | BGED CEAc | dcBA GFGA || Bc | d2 Ad fdAd | fdAd fdAd | Bdce dfeg | fd d2 fdaf | fddd d2 :|2 dfdd defe | dBBB Bcde ||
+--------
+X:1
+T:1_000_000_ua_anthem_03
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|G2 B2 d2>B2 |"A7" A2c2 c2c2 | e2>f2 ecAc | 
+"D" f2>g2 a2>f2 |"A" e2>c2 Ace^g |"D" fddc"E" d2>B2 |"A" cAAc"E" BggB |"A" ABcd"F" efge |"B" fBBe"D" fedc |"E" dcde"D" fefg |"A" afec ABce |"D" fdge"E" afec |"A" ec A2 A2 :: af |"A" ec A2 Acec |"D" fe d2 dBAF |"E" GEcE"A" GBAG |"D" FAdB"D" AdcB |"A" ABde"D" fd d2 ||
+--------
+X:1
+T:1_000_000_ua_anthem_04
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc |"B" d2B2"A7" cdef |1"D" d2G2 G4 ::"^B""D" dcde"D" f2d2 |"A" efed"A" efec |"D" d4 d4 ::"D" A2 d2 d2 cA |"A" F2 AF E2 FE |"F" D2 FA d2 cd | f2 A2 d2 cd |"A" e2 A2 cdef | 
+"A" e2 c2"D" d4 |]
+--------
+X:1
+T:1_000_000_ua_anthem_05
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE"A7" AGFE |"D" D2 fe"D" d2 A2 |"C" cdcd"D" Adcd |"A" e2 d2 c2 f2 | 
+"E" e2 d2 c2 B2 |"D" Ac AF GF E2 |"D" D6 de | 
+"D" f6 f2 |"A7" e3 c"D" d3 d |"D" f3 d d2 ed |"Em" dB B2 efdB |"Am" ABcA"D" BAFA |1"G" GBdB"Am" cAec :|2"G" GBdB"Dm" cBA=B |"C" cc"D7" AG"Gm" G2 D2 |"Dm" FG AB"^(G)" c2"^(A)" de"^(E7)" fg | 
+"A" a2 e2"^(A)" c3 d |"E" e2 ^c2"A" ABcA |"Dm" d2 f2"Dm" d2 ed |"A" c2 e2 BcdB |"Dm" cBAG"E" FEDC"Dm" D4 |"A" AceA ceaf |"Gm" gfed"Eb" cBAG |"F" FABc"Cm" dcde |"D" fedc"Gm" BGAB |"C" cBAG"D" FGAc |"Gm" d2 d2"Cm" e2 d2 |"Bb" d2 d2 B2 G2 |"Bb" d2 d2 d2 d2 |"F" f2 f2 z2 c>d |"A" c2 cd c2 e2 |"D" f2 f>f d2 de |"D7" f2 f2 f2 f2 Ac |"G" B2 B2 B2 d2 |"F" c4 c2 z2 |"Dm" dc A2 F2 A2 |"Gm" d4 d2 d2 | ef g4 f2 | gfed cBAG | 
+ F2 D2 D2 :|
+--------

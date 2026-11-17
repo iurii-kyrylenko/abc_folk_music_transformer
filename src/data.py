@@ -1,16 +1,12 @@
 # ==========================================
-# SAMPLE DATASET & TOKENIZATION
+# DATASET & TOKENIZATION
 # ==========================================
 
 import torch
+import datasets as ds
 
-# A small sample dataset of ABC notation tunes.
-# Real training requires a much larger corpus (e.g., Nottingham Dataset or The Session).
-abc_dataset = [
-    "X:1\nT:Tune A\nM:4/4\nK:C\n|:C2 E2 G2 c2|B2 G2 E2 C2:|",
-    "X:2\nT:Tune B\nM:4/4\nK:C\n|:G2 G2 A2 A2|G2 F2 E2 C2:|",
-    "X:3\nT:Tune C\nM:4/4\nK:C\n|:C2 D2 E2 F2|G2 A2 B2 c2:|",
-]
+dataset = ds.load_dataset("sander-wood/irishman")
+abc_dataset = dataset["train"][:]["abc notation"]
 
 # Create a vocabulary mapping every unique character to an integer ID
 # Adding '<pad>' for structural batching if needed, and '<eos>' to signify end of a tune
@@ -36,12 +32,17 @@ for tune in abc_dataset:
     tokenized_data.append(stoi["<eos>"])
 
 # Convert to a PyTorch tensor
-data_tensor = torch.tensor(tokenized_data, dtype=torch.long)
+data_tensor = torch.tensor(tokenized_data, dtype=torch.long)  # (, 62_332_624)
 
 
-# Toy function to pull batches out of the concatenated tensor
+# Pull batches randomly out of the concatenated tensor
 def get_batch(block_size: int, batch_size: int, device: str):
     ix = torch.randint(len(data_tensor) - block_size, (batch_size,))
     x = torch.stack([data_tensor[i : i + block_size] for i in ix])
     y = torch.stack([data_tensor[i + 1 : i + block_size + 1] for i in ix])
     return x.to(device), y.to(device)
+
+
+if __name__ == "__main__":
+    x, y = get_batch(block_size=32, batch_size=8, device="cpu")
+    print(x.shape, y.shape)  # (B, S) = (8, 32)

@@ -146,13 +146,13 @@ class ABCTransformer(nn.Module):
     def generate(self, idx: torch.Tensor, max_new_tokens: int, temperature=1.0):
         """Autoregressive loop predicting one text character at a time."""
         for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.block_size :]
-            logits, _ = self.forward(idx_cond)
-            # logits[:, -1, :] - logits for the next token
-            logits = logits[:, -1, :] / temperature
-            probs = F.softmax(logits, dim=-1)
-            idx_next = torch.multinomial(probs, num_samples=1)
-            idx = torch.cat((idx, idx_next), dim=1)
+            idx_cond = idx[:, -self.block_size :]  # (B, T)
+            logits, _ = self.forward(idx_cond)  # (B, T, V)
+            # logits[:, -1, :] - logits for the next token, (B, V)
+            logits = logits[:, -1, :] / temperature  # (B, V)
+            probs = F.softmax(logits, dim=-1)  # (B, V)
+            idx_next = torch.multinomial(probs, num_samples=1)  # (B, 1)
+            idx = torch.cat((idx, idx_next), dim=1)  # (B, T + 1)
             # Break if End-Of-Tune character is generated
             if idx_next.item() == stoi["<eos>"]:
                 break
