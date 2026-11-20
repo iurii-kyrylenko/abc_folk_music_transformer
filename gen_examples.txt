@@ -1,0 +1,33 @@
+----------------------
+prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|:"
+----------------------
+
+outputs:
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|: E2 G2 A3 A | A6 A2 | B2 c2 d2 c2 | A6 F2 | B2 A2 G3 F | G3 F D2 C2 | B,4 C2 D2 | G3 F D2 C2 | B,4 C4 | D3 C C3 D | 
+ E2 F2 E4 | A2 d2 c4 | B4 (3BcB A2 | d2 de d2 ag | f2 d2 d2 ed | c2 d2 edce | d6 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|: ed |"Am" cAAG A2 cd | ecAc BGBd | 
+"Am" A2 A2 A2 :: cd |"Am" eA (3(AAA) eA (3(AAA) |"Em" BGdG"Am" A2 (c/d/e) |"Am" decd ef (g/f/e/d/) |"D" fdfg afdf |"A7" gebe geeg |"D" fdad fddf |"Em" g2 fe bgeg |"D" f2 df a3 f | 
+"Em" e2 b2 g2 ef |"Em" g2 eb g2 eg |"D" f2 dg fede |"D" faaf efdB |"D" Ad (3ddd edBd |"A" Adfd"A7" Beef |"D" defd"A" BABd | 
+"D" fage"A" fdec |"D" dBAc"G" BG G2 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|: E2 G2 G2 FG | E4 d2 | E2 G2 F2 | E4 B2 | B3 c de | e3 d cB | A4 AB | c2 BA A2 | 
+ B2 AG A2 | AG E2 AB | =c3 B A2 | =c3 B A2 | _B3 AG | d3 cBA | G6 | G2 c2 E2 | G2 B2 d2 | d6 | D2 G2 B2 | d4 ed | 
+ c2 BAGF | F4 B2 | (A2 G2) E2 | C2 (CD) E2 | 
+ E4 GG | G3 E GF | E4 GB | c3 E G2 | G2 G2 Bc | d4 e2 | 
+ c4 a2 | g2 e2 f2 | g2 d2 c2 | B3 c BA | B2 A2 G2 | F4 || E2 | F2 E2 F2 G2 | A4 A2 Bc | d3 c B2 B2 | B2 A2 A2 B2 | c3 B A2 G2 | 
+ AG FE D2 C2 | C2 B,2 C2 z2 :|
+----------------------

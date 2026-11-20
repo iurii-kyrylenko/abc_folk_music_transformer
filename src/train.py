@@ -1,33 +1,122 @@
-# ==========================================
-# TRAINING
-# ==========================================
-
+import os
+from pathlib import Path
 import torch
-from data import decode, encode, get_batch, vocab_size
+from tqdm import tqdm
 from components import ABCTransformer
+from data import train_loader, train_dataset, val_loader, tokenizer
+from config import checkpoint_file, block_size
 
-device = "mps" if torch.mps.is_available() else "cpu"
 
-# Parameters
-block_size = 32
-batch_size = 8
-num_iter = 1_000_000
-loss_step = 1000
+def save_checkpoint(
+    path: Path,
+    model: ABCTransformer,
+    optimizer: torch.optim.Optimizer,
+    epoch: int,
+    train_loss: float,
+    val_loss: float,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    raw_model = getattr(model, "_orig_mod", model)
 
-model = ABCTransformer(vocab_size=vocab_size, block_size=block_size).to(device)
-optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    torch.save(
+        {
+            "epoch": epoch,
+            "model_state_dict": raw_model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "train_loss": train_loss,
+            "val_loss": val_loss,
+        },
+        tmp_path,
+    )
+    os.replace(tmp_path, path)
 
-# Simple Training Loop
-model.train()
-for step in range(num_iter):
-    xb, yb = get_batch(block_size=block_size, batch_size=batch_size, device=device)
-    logits, loss = model(xb, yb)
 
-    optimizer.zero_grad(set_to_none=True)
-    loss.backward()
-    optimizer.step()
+def load_checkpoint(
+    path: Path,
+    model: ABCTransformer,
+    optimizer: torch.optim.Optimizer,
+    device: torch.device,
+) -> tuple[int, float]:
+    if not path.exists():
+        return 0, float("inf")
 
-    if step % loss_step == 0:
-        print(f"Step {step}: Loss = {loss.item():.4f}")
+    ckpt = torch.load(path, map_location=device, weights_only=True)
+    raw_model = getattr(model, "_orig_mod", model)
+    raw_model.load_state_dict(ckpt["model_state_dict"])
+    optimizer.load_state_dict(ckpt["optimizer_state_dict"])
 
-torch.save(model.state_dict(), "model_weights.pth")
+    start_epoch = ckpt["epoch"] + 1
+    best_val_loss = ckpt.get("val_loss", float("inf"))
+    print(f"Resumed from {path} at epoch {start_epoch} (val_loss: {best_val_loss:.4f})")
+    return start_epoch, best_val_loss
+
+
+@torch.no_grad()
+def evaluate(
+    model: ABCTransformer, loader: torch.utils.data.DataLoader, device: torch.device
+) -> float:
+    model.eval()
+    total_loss = 0.0
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        _, loss = model(x, y)
+        total_loss += loss.item()
+    return total_loss / len(loader)
+
+
+def train(model: ABCTransformer, num_epochs: int = 10, lr: float = 3e-4) -> None:
+    device = torch.device("mps" if torch.mps.is_available() else "cpu")
+    model.to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
+
+    ckpt_path = Path(checkpoint_file)
+    best_ckpt_path = ckpt_path.with_name(f"best_{ckpt_path.name}")
+    start_epoch, best_val_loss = load_checkpoint(ckpt_path, model, optimizer, device)
+
+    num_training_steps = num_epochs * len(train_loader)
+    start_training_steps = start_epoch * len(train_loader)
+    progress_bar = tqdm(initial=start_training_steps, total=num_training_steps)
+
+    for epoch in range(start_epoch, num_epochs):
+        # Shift chunk boundaries every epoch
+        train_dataset.set_random_offset()
+
+        model.train()
+        total_train_loss = 0.0
+
+        for x, y in train_loader:
+            x, y = x.to(device), y.to(device)
+
+            optimizer.zero_grad()
+            _, loss = model(x, y)
+            loss.backward()
+            optimizer.step()
+
+            total_train_loss += loss.item()
+            progress_bar.update(1)
+
+        avg_train_loss = total_train_loss / len(train_loader)
+        avg_val_loss = evaluate(model, val_loader, device)
+
+        print(
+            f"Epoch {epoch + 1}/{num_epochs} | "
+            f"Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}"
+        )
+
+        # Save latest checkpoint after every epoch
+        save_checkpoint(
+            ckpt_path, model, optimizer, epoch, avg_train_loss, avg_val_loss
+        )
+
+        # Save separate best checkpoint when validation improves
+        if avg_val_loss < best_val_loss:
+            best_val_loss = avg_val_loss
+            save_checkpoint(
+                best_ckpt_path, model, optimizer, epoch, avg_train_loss, avg_val_loss
+            )
+
+
+if __name__ == "__main__":
+    model = ABCTransformer(vocab_size=tokenizer.vocab_size, block_size=block_size)
+    train(model, num_epochs=8)

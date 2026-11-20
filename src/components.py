@@ -6,7 +6,7 @@ from typing import cast
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from data import stoi
+from data import tokenizer
 
 
 class CausalSelfAttention(nn.Module):
@@ -135,9 +135,7 @@ class ABCTransformer(nn.Module):
             loss = F.cross_entropy(
                 logits.view(-1, logits.size(-1)),  # (B * T, V)
                 targets.view(-1),  # (B * T,)
-                ignore_index=stoi[
-                    "<pad>"
-                ],  # Ensures structural <pad> tokens don't ruin the loss metrics
+                ignore_index=tokenizer.get_token_id("<pad>"),
             )
 
         return logits, loss
@@ -154,14 +152,13 @@ class ABCTransformer(nn.Module):
             idx_next = torch.multinomial(probs, num_samples=1)  # (B, 1)
             idx = torch.cat((idx, idx_next), dim=1)  # (B, T + 1)
             # Break if End-Of-Tune character is generated
-            if idx_next.item() == stoi["<eos>"]:
+            if idx_next.item() == tokenizer.get_token_id("<eos>"):
                 break
         return idx
 
 
 if __name__ == "__main__":
-    from data import vocab_size  # vocabulary size V = 26
-
+    vocab_size = tokenizer.vocab_size  # vocabulary size V = 26
     block_size = 32  # context length S = 32
     # n_embd, embedding dim C = 128
     # n_layer,  layer count L = 4
