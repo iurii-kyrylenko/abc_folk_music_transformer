@@ -4,7 +4,7 @@ import torch
 from tqdm import tqdm
 from components import ABCTransformer
 from data import train_loader, train_dataset, val_loader, tokenizer
-from config import checkpoint_file, block_size
+from config import checkpoint_file
 
 
 def save_checkpoint(
@@ -65,10 +65,11 @@ def evaluate(
     return total_loss / len(loader)
 
 
-def train(model: ABCTransformer, num_epochs: int = 10, lr: float = 3e-4) -> None:
-    device = torch.device("mps" if torch.mps.is_available() else "cpu")
+def train(
+    model: ABCTransformer, device: torch.device, num_epochs: int, lr: float
+) -> None:
     model.to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
+    optimizer = torch.optim.AdamW(model.parameters(), lr)
 
     ckpt_path = Path(checkpoint_file)
     best_ckpt_path = ckpt_path.with_name(f"best_{ckpt_path.name}")
@@ -118,5 +119,14 @@ def train(model: ABCTransformer, num_epochs: int = 10, lr: float = 3e-4) -> None
 
 
 if __name__ == "__main__":
-    model = ABCTransformer(vocab_size=tokenizer.vocab_size, block_size=block_size)
-    train(model, num_epochs=8)
+    from config import n_embd, n_head, n_layer, block_size, learning_rate, device
+
+    model = ABCTransformer(
+        vocab_size=tokenizer.vocab_size,
+        n_embd=n_embd,
+        n_head=n_head,
+        n_layer=n_layer,
+        block_size=block_size,
+    )
+
+    train(model, device=device, lr=learning_rate, num_epochs=8)

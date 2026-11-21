@@ -31,3 +31,52 @@ K:C
  c4 a2 | g2 e2 f2 | g2 d2 c2 | B3 c BA | B2 A2 G2 | F4 || E2 | F2 E2 F2 G2 | A4 A2 Bc | d3 c B2 B2 | B2 A2 A2 B2 | c3 B A2 G2 | 
  AG FE D2 C2 | C2 B,2 C2 z2 :|
 ----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|:"C" GG G2 A2 D2 | EE E2 D2 G2 |"G7" GG G2 F2 E2 | D6 F2 | A2 B2"C" c2 B2 |"C" c6 c2 | 
+"Em" B2 c2 d2 e2 |"Bm" f2 B2 B2 f2 |"A7" g2 e2 e2 fg |"D" a2 d'2 d'4 | 
+"G" b3 a b2 a2 |"C" g3 f g2 a2 |"Em" b3 a g2 f2 |"C" e3 d c2 B2 |"F" A3 B c2 d2 |"C7" e2 f2 g4 | 
+"F" af c2 f2 fg |"F" af c2 fe c2 | fc fg a3 f |"C7" g2 c'2- c'2 d'c' | b3 g"F7" fgfc'"Bb" f'4 || 
+"^Coda" A,2 C2 C2 |"Db" D4 z FGA |"Bb" B3 A B2 d2 | 
+"Ab" A3 G A2 GA |"C" G4- G8 || |"Dm" d4 B2 c2 d2 cBcB | A4 A4 Bc |"D" d2 d2 dc d2 e2 | 
+"D" f2 f2"E7" ^e2 e2 |"A" z2 c2 B2 c2 |"Bm" d2 d2"E7" B2 A2 |"A" A6 :|"A" Aceg fecf | 
+"A" ecBc eaec |"A"{f} ec a2 ceae |"D"{f} fdec"A" a2 ae |"A"{a} a2 gf ecAc |"A" eef=g =g2 ec | a2 ga f2 ed |"A" ceef ecBA :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|:"G7" Gg/f/ e/d/c/B/ | cg/f/ e/d/c/B/ | Ae e/d/c | ee/f/ e/d/c/d/ | ed d/e/d/e/ | dd ed | Bd g2 | dd ed | Bd g2 | dd/e/ dB | g/g/g fg/f/ | ed B>A | AB g/g/g | 
+ fe dB | g/g/g gb | ag/g/ gd | e2 dB | dg g^f/g/ | af ge | dB AG | FE F2 :|
+----------------------
+ 
+
+----------------------
+prompt = """
+X: 1
+T: Ukraine National Anthem
+R: march
+M: 4/4
+L: 1/8
+K: Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|"""
+----------------------
+
+outputs:
+----------------------
+X: 1
+T: Ukraine National Anthem
+R: march
+M: 4/4
+L: 1/8
+K: Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|"Em" E2 GABG"A7" ABcA |"D" d2 A2 dcdf |"A" e2 A2 g2 fe |"Bm" f2 af d2 fd | 
+"A" e2 ef gfed | cdef gfed |"D" f2 fg fedc |"D" d2 df efed | 
+"A" c2 ce cece |"D" f2 fa fafe |"Em" d2 df dfdB |"A7" A4 A2 Ac | 
+"D" dddd"A7" c2 B2 |"D" A2 d2 d2 e2 |"D" d2 A2 A4 | D3 E F3 A | d2 A2 A3 B | c4 B4 | A4 A4 | 
+ A8 | B4 B4 | A4 G4 | A4 G4 | G8 :|
+----------------------

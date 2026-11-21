@@ -27,40 +27,40 @@ class CausalSelfAttention(nn.Module):
         )
 
     def forward(self, x: torch.Tensor):
-        # Input tensor x: (B, T, C) = (4, 32, 128), C: Token + Positional embeddings
+        # Input tensor x: (B, T, C), C: Token + Positional embeddings
         B, T, C = x.size()
 
         # Combined Q, K, V projection: (B, T, C * 3)
         all_projections: torch.Tensor = self.c_attn(x)
 
-        # Separate Q, K, V for 4 heads: (B, 4, T, C/4)
-        # (B, T, C * 3) -> 3 * (B, T, C) -> 3 * (B, T, 4, C/4) -> 3 * (B, 4, T, C/4)
+        # Separate Q, K, V for n_haed = H heads: (B, 4, T, C/H)
+        # (B, T, C * 3) -> 3 * (B, T, C) -> 3 * (B, T, H, C/H) -> 3 * (B, H, T, C/H)
         q, k, v = [
             x.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)
             for x in all_projections.split(self.n_embd, dim=2)
         ]
 
         # Scaled dot-product attention (pairwise token similarity scores)
-        # (B, 4, T, C/4) * (B, 4, C/4, T) -> (B, 4, T, T)
-        norm: float = 1.0 / (k.size(-1) ** 0.5)  # 1 / √dₖ, dₖ = c/4
+        # (B, H, T, C/H) * (B, H, C/H, T) -> (B, H, T, T)
+        norm: float = 1.0 / (k.size(-1) ** 0.5)  # 1 / √dₖ, dₖ = c/H
         att = (q @ k.transpose(-2, -1)) * norm
 
         # bias = log(mask): (1, 1, block_size, block_size), upper triangle
         bias_tensor = cast(torch.Tensor, self.bias)
 
-        # Masking: (B, 4, T, T), upper triangle replaced with -∞
+        # Masking: (B, H, T, T), upper triangle replaced with -∞
         # Dynamic sequences might be shorter than max block_size.
         att = att.masked_fill(bias_tensor[:, :, :T, :T] == 0, float("-inf"))
 
-        # Softmax (Row-normalized attention weights): (B, 4, T, T)
+        # Softmax (Row-normalized attention weights): (B, H, T, T)
         att = F.softmax(att, dim=-1)
 
         #  Contextual value representation per head
-        # (B, 4, T, T) * (B, 4, T, C/4) -> (B, 4, T, C/4)
+        # (B, H, T, T) * (B, H, T, C/H) -> (B, H, T, C/H)
         y = att @ v
 
         # Concatenated head outputs
-        # (B, 4, T, C/4) -> (B, T, 4, C/4) -> (B, T, C)
+        # (B, H, T, C/H) -> (B, T, H, C/H) -> (B, T, C)
         y = y.transpose(1, 2).contiguous().view(B, T, C)
 
         # Final projected output: (B, T, C)
@@ -90,7 +90,7 @@ class Block(nn.Module):
 class ABCTransformer(nn.Module):
     """The main Decoder-Only Transformer network."""
 
-    def __init__(self, vocab_size, n_embd=128, n_head=4, n_layer=4, block_size=64):
+    def __init__(self, vocab_size, n_embd, n_head, n_layer, block_size):
         super().__init__()
         self.block_size = block_size
         self.transformer = nn.ModuleDict(
@@ -158,12 +158,17 @@ class ABCTransformer(nn.Module):
 
 
 if __name__ == "__main__":
-    vocab_size = tokenizer.vocab_size  # vocabulary size V = 26
-    block_size = 32  # context length S = 32
-    # n_embd, embedding dim C = 128
-    # n_layer,  layer count L = 4
+    from config import block_size, n_embd, n_head, n_layer
 
-    model = ABCTransformer(vocab_size=vocab_size, block_size=block_size)
+    vocab_size = tokenizer.vocab_size
+
+    model = ABCTransformer(
+        vocab_size=vocab_size,  # V
+        n_embd=n_embd,  # C
+        n_head=n_head,  # H
+        n_layer=n_layer,  # L
+        block_size=block_size,  # S
+    )
 
     for name, param in model.named_parameters():
         print(f"{name}: {param.shape} -> {param.numel()}")
@@ -173,31 +178,32 @@ if __name__ == "__main__":
 
 """
 1. Embeddings Layer (wte, wpe)
-   V * C + S * C = (26 * 128) + (32 * 128) = 7,424
+   EMB = V * C + S * C
+
 2. Causal Self-Attention (c_attn, c_proj)
-   (3 * C * C + 3 * C) + (C * C + C) = 66,048
-3.  Layers Norm (ln_1, ln_2, ln_f)
-    C + C = 256
+   CSA = (3 * C * C + 3 * C) + (C * C + C)
+
+3. Layers Norm (ln_1, ln_2, ln_f)
+   NORM = C + C
+
 4. Feed-Forward MLP (mlp)
-    (4 * C * C + 4 * C) + (4 * C * C + C) = 131,712
-5.  Output Head (lm_head)
-    V * C = 26 * 128 = 3,328
+   FF = (4 * C * C + 4 * C) + (4 * C * C + C)
 
- ┌────────────────────────┬────────────────────────────────────┬────────────────────────┐
- │ Module Component       │ Computational Breakdown            │ Number of Parameters   │
- ├────────────────────────┼────────────────────────────────────┼────────────────────────┤
- │ Embeddings (wte + wpe) │ (26 * 128) + (32 * 128)            │ 7,424                  │
- ├────────────────────────┼────────────────────────────────────┼────────────────────────┤
- │ 4 * Transformer Blocks │ 4 * (256 + 66,048 + 256 + 131,712) │ 793,088                │
- ├────────────────────────┼────────────────────────────────────┼────────────────────────┤
- │ Final LayerNorm (ln_f) │ 128 + 128                          │ 256                    │
- ├────────────────────────┼────────────────────────────────────┼────────────────────────┤
- │ Output Head (lm_head)  │ 128 * 26                           │ 3,328                  │
- ├────────────────────────┼────────────────────────────────────┼────────────────────────┤
- │ GRAND TOTAL            │                                    │ 804,096 (~0.8 Million) │
- └────────────────────────┴────────────────────────────────────┴────────────────────────┘
+5. Output Head (lm_head)
+   HEAD = V * C
 
- In terms of vocabulary size V, embedding dim C, context length S, and layer count L:
- Total Params = (V · C + S · C)          + L · (12 C² + 13 C)         + (2C + V · C)
-                               Embeddings                    Per Block              Final LN + Head
+ ┌────────────────────────┬──────────────────────────────┐
+ │ Module Component       │ Computational Breakdown      │
+ ├────────────────────────┼──────────────────────────────┤
+ │ Embeddings (wte + wpe) │ EMB                          │
+ ├────────────────────────┼──────────────────────────────┤
+ │ Transformer Blocks     │ L * (NORM + CSA + NORM + FF) │
+ ├────────────────────────┼──────────────────────────────┤
+ │ Final LayerNorm (ln_f) │ NORM                         │
+ ├────────────────────────┼──────────────────────────────┤
+ │ Output Head (lm_head)  │ HEAD                         │
+ └────────────────────────┴──────────────────────────────┘
+
+ TOTAL = EMB + L * (NORM + CSA + NORM + FF) + NORM + HEAD
+ TOTAL = C*(12*C*L + 13*L + S + 2*V + 2)
 """
