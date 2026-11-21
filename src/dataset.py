@@ -1,35 +1,8 @@
-# =====================
-# DATASET & TOKENIZER
-# =====================
-
 import random
 import torch
 import datasets as hfds
-from config import block_size, batch_size
-
-
-class CharTokenizer:
-    def __init__(self, combined_corpus: list[str]):
-        chars = sorted(list(set("".join(combined_corpus)))) + [
-            "<bos>",
-            "<eos>",
-            "<pad>",
-        ]
-        self.vocab_size = len(chars)
-        self._stoi = {ch: i for i, ch in enumerate(chars)}
-        self._itos = {i: ch for i, ch in enumerate(chars)}
-
-    # If any rare character appears only in val_corpus, tokenizer.encode will raise a KeyError.
-    # Building CharTokenizer on train_corpus + val_corpus or using
-    # self._stoi.get(c, self._stoi["<pad>"]) prevents that.
-    def encode(self, s: str) -> list[int]:
-        return [self._stoi[c] for c in s]
-
-    def decode(self, ids: list[int]) -> str:
-        return "".join([self._itos[i] for i in ids])
-
-    def get_token_id(self, token: str) -> int:
-        return self._stoi[token]
+from tokenizer import CharTokenizer
+from config import block_size, batch_size, tokenizer_file
 
 
 def encode_corpus(corpus: list[str], tokenizer: CharTokenizer) -> list[int]:
@@ -67,7 +40,7 @@ raw_dataset = hfds.load_dataset("sander-wood/irishman")
 train_corpus: list[str] = raw_dataset["train"][:]["abc notation"]
 val_corpus: list[str] = raw_dataset["validation"][:]["abc notation"]
 
-tokenizer = CharTokenizer(train_corpus)
+tokenizer = CharTokenizer.load(tokenizer_file)
 
 train_dataset = TokenizedDataset(encode_corpus(train_corpus, tokenizer), block_size)
 val_dataset = TokenizedDataset(encode_corpus(val_corpus, tokenizer), block_size)

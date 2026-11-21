@@ -1,12 +1,7 @@
-# ==========================================
-# TRANSFORMER MODEL ARCHITECTURE
-# ==========================================
-
 from typing import cast
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from data import tokenizer
 
 
 class CausalSelfAttention(nn.Module):
@@ -33,7 +28,7 @@ class CausalSelfAttention(nn.Module):
         # Combined Q, K, V projection: (B, T, C * 3)
         all_projections: torch.Tensor = self.c_attn(x)
 
-        # Separate Q, K, V for n_haed = H heads: (B, 4, T, C/H)
+        # Separate Q, K, V for n_head = H heads: (B, 4, T, C/H)
         # (B, T, C * 3) -> 3 * (B, T, C) -> 3 * (B, T, H, C/H) -> 3 * (B, H, T, C/H)
         q, k, v = [
             x.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)
@@ -135,13 +130,14 @@ class ABCTransformer(nn.Module):
             loss = F.cross_entropy(
                 logits.view(-1, logits.size(-1)),  # (B * T, V)
                 targets.view(-1),  # (B * T,)
-                ignore_index=tokenizer.get_token_id("<pad>"),
             )
 
         return logits, loss
 
     @torch.no_grad()
-    def generate(self, idx: torch.Tensor, max_new_tokens: int, temperature=1.0):
+    def generate(
+        self, idx: torch.Tensor, eos_id: int, max_new_tokens: int, temperature=1.0
+    ):
         """Autoregressive loop predicting one text character at a time."""
         for _ in range(max_new_tokens):
             idx_cond = idx[:, -self.block_size :]  # (B, T)
@@ -152,15 +148,16 @@ class ABCTransformer(nn.Module):
             idx_next = torch.multinomial(probs, num_samples=1)  # (B, 1)
             idx = torch.cat((idx, idx_next), dim=1)  # (B, T + 1)
             # Break if End-Of-Tune character is generated
-            if idx_next.item() == tokenizer.get_token_id("<eos>"):
+            if idx_next.item() == eos_id:
                 break
         return idx
 
 
 if __name__ == "__main__":
-    from config import block_size, n_embd, n_head, n_layer
+    from config import block_size, n_embd, n_head, n_layer, tokenizer_file
+    from tokenizer import CharTokenizer
 
-    vocab_size = tokenizer.vocab_size
+    vocab_size = CharTokenizer.load(tokenizer_file).vocab_size
 
     model = ABCTransformer(
         vocab_size=vocab_size,  # V

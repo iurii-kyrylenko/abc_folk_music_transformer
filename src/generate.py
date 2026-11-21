@@ -1,10 +1,13 @@
 import torch
-from config import block_size, n_embd, n_head, n_layer, checkpoint_file
-from data import tokenizer
+from config import block_size, n_embd, n_head, n_layer, tokenizer_file, checkpoint_file
+from tokenizer import CharTokenizer
 from components import ABCTransformer
 
 max_new_tokens = 1000
 temperature = 0.8
+tokenizer = CharTokenizer.load(tokenizer_file)
+bos_id = tokenizer.get_token_id("<bos>")
+eos_id = tokenizer.get_token_id("<eos>")
 
 model = ABCTransformer(
     vocab_size=tokenizer.vocab_size,
@@ -18,17 +21,19 @@ checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=True)
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
 
-prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|:"
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+# prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|:"
+# context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 
-# prompt_ids = [tokenizer.get_token_id("<bos>")]
-# context = torch.tensor([prompt_ids], dtype=torch.long)
+prompt_ids = [bos_id]
+context = torch.tensor([prompt_ids], dtype=torch.long)
 
 print("\n--- Generating Music ---")
 generated_ids = (
-    model.generate(context, max_new_tokens=max_new_tokens, temperature=temperature)
+    model.generate(
+        context, eos_id=eos_id, max_new_tokens=max_new_tokens, temperature=temperature
+    )
     .squeeze(0)
     .cpu()
     .tolist()
 )
-print(tokenizer.decode(generated_ids).replace("<eos>", ""))
+print(tokenizer.decode(generated_ids).replace("<bos>", "").replace("<eos>", ""))

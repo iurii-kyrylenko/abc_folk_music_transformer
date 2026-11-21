@@ -3,7 +3,7 @@ from pathlib import Path
 import torch
 from tqdm import tqdm
 from components import ABCTransformer
-from data import train_loader, train_dataset, val_loader, tokenizer
+from dataset import train_loader, train_dataset, val_loader, tokenizer
 from config import checkpoint_file
 
 
