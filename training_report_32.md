@@ -20,4 +20,4 @@ n_params = 822_528
 |     8 |     1.1373 |          1.1461 |
 
 
-Training loss: https://www.desmos.com/calculator/94j8vzswq4
+https://www.desmos.com/calculator/94j8vzswq4

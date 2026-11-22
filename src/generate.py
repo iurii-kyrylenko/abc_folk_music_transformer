@@ -21,11 +21,11 @@ checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=True)
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
 
-# prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|:"
-# context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+# prompt_ids = [bos_id]
+# context = torch.tensor([prompt_ids], dtype=torch.long)
 
-prompt_ids = [bos_id]
-context = torch.tensor([prompt_ids], dtype=torch.long)
+prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|\"C\""
+context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 
 print("\n--- Generating Music ---")
 generated_ids = (

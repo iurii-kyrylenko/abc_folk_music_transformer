@@ -2,7 +2,7 @@ import random
 import torch
 import datasets as hfds
 from tokenizer import CharTokenizer
-from config import block_size, batch_size, tokenizer_file
+from config import block_size, batch_size, tokenizer_file, device
 
 
 def encode_corpus(corpus: list[str], tokenizer: CharTokenizer) -> list[int]:
@@ -17,9 +17,11 @@ def encode_corpus(corpus: list[str], tokenizer: CharTokenizer) -> list[int]:
 
 
 class TokenizedDataset(torch.utils.data.Dataset[tuple[torch.Tensor, torch.Tensor]]):
-    def __init__(self, encoded_corpus: list[int], block_size: int):
+    def __init__(
+        self, encoded_corpus: list[int], block_size: int, device: torch.device
+    ):
         self.block_size = block_size
-        self.data = torch.tensor(encoded_corpus, dtype=torch.long)
+        self.data = torch.tensor(encoded_corpus, dtype=torch.long, device=device)
         self.offset = 0
 
     def set_random_offset(self) -> None:
@@ -42,8 +44,12 @@ val_corpus: list[str] = raw_dataset["validation"][:]["abc notation"]
 
 tokenizer = CharTokenizer.load(tokenizer_file)
 
-train_dataset = TokenizedDataset(encode_corpus(train_corpus, tokenizer), block_size)
-val_dataset = TokenizedDataset(encode_corpus(val_corpus, tokenizer), block_size)
+train_dataset = TokenizedDataset(
+    encode_corpus(train_corpus, tokenizer), block_size=block_size, device=device
+)
+val_dataset = TokenizedDataset(
+    encode_corpus(val_corpus, tokenizer), block_size=block_size, device=device
+)
 
 train_loader = torch.utils.data.DataLoader(
     train_dataset, batch_size=batch_size, shuffle=True

@@ -41,25 +41,37 @@ def load_checkpoint(
     if not path.exists():
         return 0, float("inf")
 
-    ckpt = torch.load(path, map_location=device, weights_only=True)
+    # Load onto CPU first
+    ckpt = torch.load(path, map_location="cpu", weights_only=True)
     raw_model = getattr(model, "_orig_mod", model)
     raw_model.load_state_dict(ckpt["model_state_dict"])
     optimizer.load_state_dict(ckpt["optimizer_state_dict"])
 
+    # Move momentum/variance buffers to MPS, but keep scalar `step` on CPU
+    for state in optimizer.state.values():
+        for k, v in state.items():
+            if isinstance(v, torch.Tensor):
+                if k == "step":
+                    state[k] = v.cpu()
+                else:
+                    state[k] = v.to(device=device, non_blocking=True)
+
     start_epoch = ckpt["epoch"] + 1
     best_val_loss = ckpt.get("val_loss", float("inf"))
+    del ckpt
+
+    if device.type == "mps":
+        torch.mps.empty_cache()
+
     print(f"Resumed from {path} at epoch {start_epoch} (val_loss: {best_val_loss:.4f})")
     return start_epoch, best_val_loss
 
 
 @torch.no_grad()
-def evaluate(
-    model: ABCTransformer, loader: torch.utils.data.DataLoader, device: torch.device
-) -> float:
+def evaluate(model: ABCTransformer, loader: torch.utils.data.DataLoader) -> float:
     model.eval()
     total_loss = 0.0
     for x, y in loader:
-        x, y = x.to(device), y.to(device)
         _, loss = model(x, y)
         total_loss += loss.item()
     return total_loss / len(loader)
@@ -87,8 +99,6 @@ def train(
         total_train_loss = 0.0
 
         for x, y in train_loader:
-            x, y = x.to(device), y.to(device)
-
             optimizer.zero_grad()
             _, loss = model(x, y)
             loss.backward()
@@ -98,7 +108,7 @@ def train(
             progress_bar.update(1)
 
         avg_train_loss = total_train_loss / len(train_loader)
-        avg_val_loss = evaluate(model, val_loader, device)
+        avg_val_loss = evaluate(model, val_loader)
 
         print(
             f"Epoch {epoch + 1}/{num_epochs} | "
@@ -129,4 +139,4 @@ if __name__ == "__main__":
         block_size=block_size,
     )
 
-    train(model, device=device, lr=learning_rate, num_epochs=8)
+    train(model, device=device, lr=learning_rate, num_epochs=16)
