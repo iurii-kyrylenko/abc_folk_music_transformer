@@ -26,5 +26,3 @@ n_params = 834_816
 |    14 |     0.8501 |          0.8577 |
 |    15 |     0.8485 |          0.8564 |
 |    16 |     0.8464 |          0.8564 |
-
-https://www.desmos.com/calculator/fqsopm5kqu
