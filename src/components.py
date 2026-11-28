@@ -136,13 +136,16 @@ class ABCTransformer(nn.Module):
         idx: torch.Tensor,
         eos_id: int,
         max_new_tokens: int,
-        temperature: float = 1.0,
+        temperature: float = 0.8,
+        top_k: int | None = 15,
     ) -> torch.Tensor:
-        """Autoregressive loop predicting one text character at a time."""
         for _ in range(max_new_tokens):
             idx_cond = idx[:, -self.block_size :]
             logits, _ = self.forward(idx_cond)
             logits = logits[:, -1, :] / temperature
+            if top_k is not None:
+                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
+                logits[logits < v[:, [-1]]] = float("-inf")
             probs = F.softmax(logits, dim=-1)
             idx_next = torch.multinomial(probs, num_samples=1)
             idx = torch.cat((idx, idx_next), dim=1)

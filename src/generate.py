@@ -5,6 +5,7 @@ from components import ABCTransformer
 
 max_new_tokens = 1000
 temperature = 0.8
+top_k = 15
 tokenizer = CharTokenizer.load(tokenizer_file)
 bos_id = tokenizer.get_token_id("<bos>")
 eos_id = tokenizer.get_token_id("<eos>")
@@ -30,7 +31,11 @@ context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 print("\n--- Generating Music ---")
 generated_ids = (
     model.generate(
-        context, eos_id=eos_id, max_new_tokens=max_new_tokens, temperature=temperature
+        context,
+        eos_id=eos_id,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        top_k=top_k,
     )
     .squeeze(0)
     .cpu()
