@@ -210,4 +210,4 @@ if __name__ == "__main__":
         block_size=block_size,
     )
 
-    train(model, device=device, lr=learning_rate, num_epochs=16)
+    train(model, device=device, lr=learning_rate, num_epochs=20)

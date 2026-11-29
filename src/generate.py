@@ -25,7 +25,10 @@ model.eval()
 # prompt_ids = [bos_id]
 # context = torch.tensor([prompt_ids], dtype=torch.long)
 
-prompt = "X:3\nT:Tune\nM:4/4\nK:C\n|\"C\""
+# prompt = 'X:3\nT:Tune\nM:4/4\nK:C\n|"C"'
+# context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+
+prompt = 'X:3\nT:Tune\nM:3/4\nK:C\n|"C"'
 context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 
 print("\n--- Generating Music ---")

@@ -1,0 +1,207 @@
+== 1 ==
+
+prompt = 'X:3\nT:Tune\nM:4/4\nK:C\n|"C"'
+context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" [EC]2 [EC]>[EC] [EC]>[EC] [EC]>[EC] | [EC]>[EC] [EC]>[EC] [EC]4 | 
+ [EC]2 [EC]>[EC] [EC]>[EC] [EC]>[EC] | E>F G>A G4 | G2 G>G G>F E>F | E>D C2 C4 :: 
+"G" [GD]2 [GD]>[GD] [GD]>[GD] [GD]>[GD] | [GD]2 [GD]>[GD] [GE]4 | 
+ [GD]2 [GD]>[GD] [GD]>[GE] [GD]>[GD] | [GC]2 [GC]>[GC] [GC]4 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" e2 d>c"G7" d2 d2 |"C" G2 c>G E2 G2 |"Am" e2 d>c"F" d2 c2 |"G7" B>c d>e"C" c2 G2 | 
+"C" e2 d>c"G7" d2 d2 |"C" G2 c>G E2 G2 |"Am" e>d c>d"C" e2 c2 |"C" e>d c>d"Am" c2 c2 |: 
+"C" c2 G2 c2 e2 |"F" f>e d>c"G7" B2 G2 |"C" c2 G2 c2 e2 |"C" e>d c>d"Am" c2 c2 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" C3 E G3 E |"F" FEFA"C" G2 E2 |"C" C3 E G3 E |"F" FEFA"C" G2 E2 |"C" C3 E G3 E | 
+"F" FEFA"C" G2 E2 |"Am" A,2 CD"C" E3 G |"G7" FEFA"C" G4 |"C" c2 e2 g3 e |"Am" c3 e"Am" g3 e | 
+"Dm" fedc"G" BdGB |"Am" AGAB"C" c4 |"F" c2 e2 g3 e |"G7" fefa"C" g2 e2 |"Dm" fedc"G" BdGB | 
+"C" c2 e2 c2 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" G c2 d c2 de | fedc"D7" BcBA |"G" G d2 e d2 eg |"D7" ^fedc"G" BcBA |"C" G c2 d c2 de | 
+ fedc"D" BcBA |"G" G d2 e"D7" dcBA |"G" G2 g2 G4 ::"G" gfed"Em" efge |"D7" d2 dc"G" Bc d2 | 
+"C" edcB"Am/D" ABce |"Bm" d2 B2 BA B2 |"C" cBAG"D7" ABcA |"G" Bc"G"de"D7" dcBA |"Em" G d2 e dcBA | 
+"G" G2 g2 G4 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" c2 c2 Bd c2 |"Gm" B2 cd"C" e z"G7" d2 |"C" c2 c2 Bd c2 |"G" A2 BG c2 d2 |"Am" e2 e2 ce d2 | 
+"D7" de dc"G7" B4 |"C" c2 e2 c2 c2 |"G" B2 B2"C" c4 ::"C" e2 g2"F" f2 g2 |"G" fe d2"C" e3 d | 
+"Am" c2 c2"D7" d2 e2 |"G" d6 d2 |"^C/e" e2 g2"G7" d2 ed |"C" c2 c2 Bdce |"D7" de dc"G7" Bc d2 | 
+"C" c6 z2 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" G2 c2 (c>d e2) | G2 c2 (d>e f2) |"G7" A2 B2 (B>c d2) |"C" c2 (c>d c2) z2 | G2 c2 (c>d e2) | 
+ G2 c2 (d>e f2) |"F" A2 B2 (B>c d2) |"C" e2 c2 c2 z2 |]"C" ga ge (c2 c>)d | (e<g) e>c d4 | 
+"G" B>d B<G B>c d>B |"C" c2 g2 g2 z2 |"C" ga ge (c2 c>)d |"F" (e<g) e>c d4 |"G7" B>d B<G B>c d>B | 
+"C" c2 c>d c2 z2 |]
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" e>f g<c e<c"G7" d2 |"C" e>f g<c"G7" d2"C" c2 |"C" e>f g<c e<c"G7" d2 | 
+"C" e>f g<c"G7" d2"C" c2 :|"C" E2 G>A G>A G>c |"C" E>G c<G"G7" d2"C" c2 | 
+"C" E2 G>A"G7" G>A G>c |"C" E>G c<G"G7" d2-"C" c2 |"C" E2 G>A G>A G>c |"C" E>G c<G"G7" d2"C" c2 | 
+"C" C>D E<C"G7" F2"C" G2 |"^D.S." C4"C" C4 |]
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" c3 d (cB) (AG) |"C" c2 (GE) G2 (3(GAB) |"C" c2 (ed)"Am" (cB) A2 |"D7" d6 z2 | 
+"G" d3 e (dc) (BA) |"C" (GA) (_BA)"G7" G2 (3(GAB) |"C" c2 (ed)"Am" (cB) A2 | 
+"D7" d6 z2 | d3 e (dc) (BA) |"G7" G3 A (Bc) (de) |"F" f2 (ag)"G7" (fe) (dc) |"C" c2-"D7" c2"G" B3 B | 
+"C" c2 (ed)"Am" (cB) A2 |"C" G4"G7" G4 |"C" c2 (ed)"Am" (cB) A2 |"D7" d6 z2 | 
+"G7" (FG) (AB)"C" (cd) e2 |"C" B4 c4 | (c2 e2)"Am" (ed) (cB) |"D7" A4 d2 z2 | 
+"G" (c2 B2)"Am" (A2"G7" G2) |"C" c2 (ed)"Am" (cB)"A7" A2 |"D7" d2-"G" d2"D7" (dc) BA | 
+"G" G4 z2 |]
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" C2 C2 C2 DE |"F" FEFG"C" E2 DE |"G7" FEFG"C" E2 DE |"D7" FEDC"G7" B,C D2 |"C" C2 C2 C2 DE | 
+"F" FEFG"C" E2 DE |"G7" FEFG"C" E2 DC |"G7" B,2 D2"C" C2 || G2 |"F" c2 c2 c2 c2 |"Bb" dcde"C7" c4 | 
+"F" cABc"Bb" B2 AB |"C7" AGAB"F" A4 |"F" AFGA"G7" B2 AB |"C" cBcd"C7" e2 de |"Dm" fefg"G7" a2 gf | 
+"C" e2 c2"C7" c4 ||"^B""F" ABcA"Bb" B2 AB |"F" c2 A2"Dm" f2 ef |"G7" d2 g2 f2 ef |"C7" g2 c2"F" c4 | 
+"F" ABcA"Bb" B2 AB |"C7" c2 c2"F" c2 Bc |"G7" d2 d2"C7" c4 |"F" ABcA"Bb" B2 AB |"F" cBAB"G7" A2 GF | 
+"C7" E2 c2"A7" c2 Bc |"G7" d2 d2"C7" c4 |"F" ABcA"Bb" BcdB |"F" cdef"G7" gabg |"C7" efge"F" f2 :|
+----------------------
+X:3
+T:Tune
+M:4/4
+K:C
+|"C" c2 c2 cdcB |"G" G2 BG D4 |"Dm" D2 A2 ABAG |"F" FG A2"G7" A4 |"C" c2 c2 cdcB |"G" G2 BG D4 | 
+"Am" DEFG A2"C" G2 |"F" FGAF"G7" D4 |"C" c2 c2 cdcB |"G" G2 BG D4 |"Dm" D2 A2 ABAG | 
+"F" FG A2"G7" A4 |"C" c2 c2 cdcB |"Am" G2 BG D4 |"Dm" D^CDE FGAB |"Am" cG E4 z2 |: (3C2 B,2 | 
+"C" C,B,CD EFGE |"F" FEFG ABcA |"C" c2 c2 cdcB |"Am" A4"G7" A4 |"C" c2 c2 GAG^F | 
+"C7" G2 BG D2 B,C |"F" A,CFA"G7" GCEG |"C" C2 EC C :|
+----------------------
+
+== 2 ==
+
+prompt = 'X:3\nT:Tune\nM:3/4\nK:C\n|"C"'
+context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" [gc]2 ec ec |"G7" g2 fd B2 | GB dB dB |"C" ag ge c2 | [gc]2 ec ec |"G7" g2 fd B2 | 
+ Bc BG AB |"C" c2 c2 z2 ::"G7" dG BG AB |"C" ce ge c2 |"G7" g3 g g2 |"C" g2 ec ec |"G7" dG BG AB | 
+"C" ce ge c2 |"G7" g3 g g2 |1"C" c2 c2 z2 :|2"C" c2 c2 z!fine! |:[K:F]"C7" c2 BA GB |"F" A2 FA c2 | 
+"C7" B2 EG B2 |"F" dc Ac f2 |"C7" c2 BA GB |"F" A2 FA c2 |"C7" E2 GB eg |1"F" f2 f2 z2 :|2 
+"F" f2 f2 z2 |:[K:C]"C" e2 B2 B2 | cB cd ef |"G7" g2 ^fg ag |"C" e2 c'2 b2 | e2 B2 B2 | cB cd ef | 
+"G7" g2 df Bd |"C" c2 c2 z2 :|
+----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" E2 E3 D |"G7" D2 G2 G2 |"C" E2 E3 C |"G7" C2 B,2 B,2 |"C" C2 C3 C |"F" C2 C3 C | 
+"G7" B,2 A,2 ^FA |"C" G2 ^F2 =F2 |"C" E2 E3 D |"G7" D2 G2 G2 |"C" G3 c BA |"G7" G4 A2 | 
+"C" G3 E E2 |"F" A2 F2 F2 |"G7" B2 A2 A2 |"C" (G3 E) C2 |"F" C2 A3 A |"C" A2 G3 E |"G" D2 D2 D2 | 
+"C" C4 C2 |"G7" B,2 A2 A2 |"C" G2 ^F2 =F2 |"G7" (E3 D) D2 |"C" C2 D2 E2 | G2"G7" ^F2 =F2 | 
+"C" E2"G" D2"G7" G2 |"C" c4 z2 |]
+----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" C2 EG ce | g2 f2 e2 |"G7""^g" (d>e) f4 |"C" c2 c'2 z2 |:"C" (g4 e2) | (c4 G2) | (e4 c2) | 
+"G7" (B4 G2) | (f4 d2) | (c4 B2) |1 (d4 B2) |"C" (A4 G2) :|2"C" (c4 G2) | (e4 c2) | (B6 | 
+ c2) z2 z2 |]
+----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" C3 E GE |"G7"{E} F3 D FD |"F" A,3 F ED |"G7" A,3 B, DE |"C" C3 E GE |"G7" F3 D FD | 
+"F" A,3 C"C7" GE |"F" F6 ::[K:D]"A7" A3 B cd |"D" A3 B AG |"A7" E3 F GA |"D" F3 G FE |"D" D3 E FG | 
+"D" A3 B AG |"A7" E3 F GE |"D" D6 :|
+----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" G3 c d2 | e2 (fe) (dc) |"G" G2 (BA) (GF) |"C" E4 z2 | G3"F" A B2 | c2 (BA) (GF) | 
+"C" E2 (ED) (EF) | G4 z2 |"F" A2 A3 B | c2 (BA) (GF) |"C" E2 E3 F |"C" G2 (Gc) (de) | 
+"G" (f2 e)(d"C7" ed) |"F" (d2 c)A"G" (BA) |"C" (G2 c) B(AG) |"F" F2 F2 z2 |]
+----------------------
+
+== 3 ==
+
+prompt = """X:1
+T:Ukraine National Anthem
+R:march
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||"""
+context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+----------------------
+X:1
+T:Ukraine National Anthem
+R:march
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||"B" B2F2 G2G2 | FEFG E4 ||
+----------------------
+X:1
+T:Ukraine National Anthem
+R:march
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||B"B7" B2FF BAGF |"Em" G2E2 E4 | 
+"B7" F2FE FGFG |"Em" G2E2 E4 |"B7" F2FE FGFG |"Em" G2E2 E4 |"B7" F2FE GFGA |"Em" G2E2 E4 :| 
+"G" DB,G,B, DB,G,B, |"D7" DCEC"G" DB,DB, |"G" DB,G,B, DB,G,B, |"Em" DCEC DB,DB, | 
+"B" DB,G,B, DB,G,B, |"D7" DCEC DB,DB, |"Em" DB,G,B,"Am" CB,CA, |"Em" G,2G2"D7" FEDC | 
+"G" B,2D2"D7" CB,A,G, |"G" G,2B2 BAGF |"Em" G2E2 E4 |"B" z2 B2 B2AB |"B7" z2 B2 B2AB | 
+"Em" z2 E2 E2DE |"Bm7" F2G2 G2EF |"G" G2F2 EDEG |"Bm7" FGFE D4 |"Em" E4 z2 :|
+----------------------
+X:1
+T:Ukraine National Anthem
+R:march
+M:4/4
+L:1/8
+K:Emin
+"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
+"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
+"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||3"B" | |"Em" B2B2 BABc | BAGF G2E2 | 
+"D" FGA2 AGA2 |"G" G4 z4 |"B" FGA2A GFGA | GFEF"B"B2B2 |"Em" EGB2"B"F2B2 |"Em" G4 z4 | 
+"B" FGA2B2d2 | cBAB"Em" G2E2 |"D" ^DEF2"Em" E2F2 |"Em" G4 z4 |"B" FGA2"Em"G2G2 | B2B2"B7" z A2G | 
+"Em" FGA2"Am" G2F2 | E6 ||
+----------------------
