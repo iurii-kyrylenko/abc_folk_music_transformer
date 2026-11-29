@@ -149,6 +149,16 @@ K:C
 "C" E2 (ED) (EF) | G4 z2 |"F" A2 A3 B | c2 (BA) (GF) |"C" E2 E3 F |"C" G2 (Gc) (de) | 
 "G" (f2 e)(d"C7" ed) |"F" (d2 c)A"G" (BA) |"C" (G2 c) B(AG) |"F" F2 F2 z2 |]
 ----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" C2 EG ce | g4 e2 |"G7" F2 DF Bd |"C" f4 d2 | c2 Gc eg | c4 G2 |"G7" F2 DF Bd |"C" c2 z2 z2 |: 
+[K:G]"G" DD GB ed |"D7" dF Ac f2 | DD FB ed |"G" dG Bd g2 | DD GB ed |"D7" dF Ac f2 | fe dc BA | 
+"G" G2 z2 z2 ::"G" B2 B3 d | B2 B3 d | d2 g3 B |"D7" c2 f3 f | a2 a3 f | e2 f3 e |1 d2 c3 A | 
+"G" c2 B2 G2 :|2 d2 cd ef |"G" g2 z2 z2 |:[K:C]"G7" g3 B df |"C" eG A2 B2 |"G7" c2 B2 G2 | 
+"C" c2 c2 z2 ::"G7" f>f f2 d2 |"C" f>e e2 c2 |"G7" d>e d2 B2 |"C" c2 c2 z2 :|
+----------------------
 
 == 3 ==
 
