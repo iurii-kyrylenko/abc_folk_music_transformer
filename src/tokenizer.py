@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import datasets as hfds
-from config import tokenizer_file
+from config.cfg import tokenizer_file
 
 SPECIAL_TOKENS = ["<bos>", "<eos>", "<pad>"]
 

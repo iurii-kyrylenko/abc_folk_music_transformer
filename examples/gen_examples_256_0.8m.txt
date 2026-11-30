@@ -154,6 +154,14 @@ K:C
 "G7" B>d g2 g2 |"C" c>e g2 f2 |"G7" B>e g2 d2 |"C" c2 c2 z2 ::"G7" B>B d2 G2 |"C" c>B c2 G2 | 
 "G7" B>A B2 G2 |"C" c>B c2 G2 |"G7" B>B d2 G2 |"C" c>B c2 G2 |"G7" B>d f2 G2 |"C" c2 c2 z2 :|
 ----------------------
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" c'>b a>c e>g |"G7" b>g d>g b>g | gb d'>b a>f |"C" a>g e>g c'>e | c'>b a>c e>g | 
+"G7" b>g d>g b>g | gb d'>c' b>a |"C" c2 c'2 z2 ::"G7" g>b d'>c' b>a |"C" a>g e4 |"G7" (3d^cd b2 a2 | 
+"C" (3a^ga e4 |"G7" g>b d'>c' b>a |"C" a>g e4 |"G7" (3d^cd b2 a2 |"C" g2 c'2 z2 :|
+----------------------
 
 == 3 ==
 

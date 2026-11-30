@@ -2,7 +2,7 @@ import random
 import torch
 import datasets as hfds
 from tokenizer import CharTokenizer
-from config import block_size, batch_size, tokenizer_file, device
+from config.cfg import block_size, batch_size, tokenizer_file, device
 
 
 def encode_corpus(corpus: list[str], tokenizer: CharTokenizer) -> list[int]:

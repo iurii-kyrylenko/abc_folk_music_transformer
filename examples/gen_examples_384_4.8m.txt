@@ -159,59 +159,35 @@ K:C
 "G" c2 B2 G2 :|2 d2 cd ef |"G" g2 z2 z2 |:[K:C]"G7" g3 B df |"C" eG A2 B2 |"G7" c2 B2 G2 | 
 "C" c2 c2 z2 ::"G7" f>f f2 d2 |"C" f>e e2 c2 |"G7" d>e d2 B2 |"C" c2 c2 z2 :|
 ----------------------
-
-== 3 ==
-
-prompt = """X:1
-T:Ukraine National Anthem
-R:march
-M:4/4
-L:1/8
-K:Emin
-"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
-"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||"""
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" g3 e cA |"F" A4 A2 |"G7" G3 A Bc |"C" e4 c2 |"G7" d3 B G2 |"Am" e4 c2 |"G7" B3 A Bd | 
+"C" e4 c2 |"C" g3 e cA |"F" A4 A2 |"G7" G3 A Bc |"C" e4 c2 |"G7" d3 e fd |"C" c4 E2 | 
+"G7" G3 A Bd |"C" e4 c2 |"C" g3 e cA |"F" A4 A2 |"G7" G3 A Bc |1"C" (c6 | c6) :|2"C" (c6 | c6) |: 
+[K:G]"G" d2 g2 b2 |"D7" c'3 f f2 | e2 a2 c'2 |"G" b3 g g2 | d2 g2 b2 |"D7" c'3 a a2 | f2 d2 f2 | 
+"G" a3 g g2 | d2 g2 b2 |"D" c'3 f f2 | e2 a2 f2 |1"G" g3 f f2 | e2 g2 B2 |"D7" c3 B A2 | 
+ d2 e2 f2 |"G" g3 f g2 :|2 g3 f g2 |"C" e3 f e2 |"G" d3 e d2 |"D7" c'2 f2 a2 |"G" g3 f g2 | 
+ g6 |]
 ----------------------
-X:1
-T:Ukraine National Anthem
-R:march
-M:4/4
-L:1/8
-K:Emin
-"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
-"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||"B" B2F2 G2G2 | FEFG E4 ||
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" e2 e/f/g a>g |"F" f>e d2 e>f |"G7" e2 d>f b>a |1"C" g>e c2 c2 :|2"C" g>e c2 c2 || 
+"C" G2 G/A/G/c/ e>f |"G7" e2 d>f b>a |"C" g>e c>e g>f |"F" a>f c>f a2 |"C" G2 G/A/G/c/ e>f | 
+"G7" e2 d>f b>a |"C" g>e c>e g>e |"G7" d>f B>d G>B |"C" c2 c'>b c'2 ||
 ----------------------
-X:1
-T:Ukraine National Anthem
-R:march
-M:4/4
-L:1/8
-K:Emin
-"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
-"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||B"B7" B2FF BAGF |"Em" G2E2 E4 | 
-"B7" F2FE FGFG |"Em" G2E2 E4 |"B7" F2FE FGFG |"Em" G2E2 E4 |"B7" F2FE GFGA |"Em" G2E2 E4 :| 
-"G" DB,G,B, DB,G,B, |"D7" DCEC"G" DB,DB, |"G" DB,G,B, DB,G,B, |"Em" DCEC DB,DB, | 
-"B" DB,G,B, DB,G,B, |"D7" DCEC DB,DB, |"Em" DB,G,B,"Am" CB,CA, |"Em" G,2G2"D7" FEDC | 
-"G" B,2D2"D7" CB,A,G, |"G" G,2B2 BAGF |"Em" G2E2 E4 |"B" z2 B2 B2AB |"B7" z2 B2 B2AB | 
-"Em" z2 E2 E2DE |"Bm7" F2G2 G2EF |"G" G2F2 EDEG |"Bm7" FGFE D4 |"Em" E4 z2 :|
-----------------------
-X:1
-T:Ukraine National Anthem
-R:march
-M:4/4
-L:1/8
-K:Emin
-"G"B3B BABc|d3c B2"D#m"A2|"Em"G2B2"B"F2B2|"Em"E3F G2"D"A2|
-"G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
-"B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc||3"B" | |"Em" B2B2 BABc | BAGF G2E2 | 
-"D" FGA2 AGA2 |"G" G4 z4 |"B" FGA2A GFGA | GFEF"B"B2B2 |"Em" EGB2"B"F2B2 |"Em" G4 z4 | 
-"B" FGA2B2d2 | cBAB"Em" G2E2 |"D" ^DEF2"Em" E2F2 |"Em" G4 z4 |"B" FGA2"Em"G2G2 | B2B2"B7" z A2G | 
-"Em" FGA2"Am" G2F2 | E6 ||
+X:3
+T:Tune
+M:3/4
+K:C
+|"C" e>g e>c A>c |"G7" B>d c>B A2 | f>a g>f e>d |"C" c>e g>c e2 |"C" e>g e>c A>c |"G7" B>d c>B A>B | 
+ f>g e>c B>A |"C" G2 G2 z2 ::"C" C2 C2 E2 | G>c e2 c2 |"G7" B2 A3 B |"C" d>c B4 | C2 C2 E2 | 
+ G>c e2 c2 |"G7" B2 A3 B |"C" d>c B>A G2 | C2 C2 E2 | G4 e2 |"C" c2 c3 c | c>e g>c e2 | 
+"C" e>g e>c G>c |"G7" B>d c>B A>B |"C" c2 c2 z2 ::[K:F]"F" A>G F3 G | A>G F3 A |"Bb" B>A G3 F | 
+"F" C=B, C2 A,2 | A>G F3 G | A>G F3 c |"Bb" d>c B>A"C7" G>E |"F" F2 F2 z2 ::"F" F>G A2 G>F | 
+"C7" E>F G2 G2 | F>G A2 G>F |"F" C>D C2 C2 | F>G A2 G>F |"C7" E>F G2 G2 | F>E D>E C>D | 
+"F" F2 F2 z2 :|
 ----------------------

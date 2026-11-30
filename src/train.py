@@ -5,7 +5,7 @@ import torch
 from tqdm import tqdm
 from components import ABCTransformer
 from dataset import train_loader, train_dataset, val_loader, tokenizer
-from config import checkpoint_file
+from config.cfg import checkpoint_file
 
 
 def get_cosine_schedule_with_warmup(
@@ -200,7 +200,7 @@ def train(
 
 
 if __name__ == "__main__":
-    from config import n_embd, n_head, n_layer, block_size, learning_rate, device
+    from config.cfg import n_embd, n_head, n_layer, block_size, learning_rate, device
 
     model = ABCTransformer(
         vocab_size=tokenizer.vocab_size,

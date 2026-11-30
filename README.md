@@ -2,7 +2,7 @@
 
 A lightweight, decoder-only Transformer trained from scratch in PyTorch to generate symbolic folk music in **ABC notation**. Built with modern architectural upgrades—**Rotary Positional Embeddings (RoPE)**, **RMSNorm**, **SwiGLU**, and **Fused Scaled Dot-Product Attention (SDPA)**—and optimized for **Apple Silicon (MPS / Metal)**.
 
-https://github.com/user-attachments/assets/e7b21a81-091e-453c-b63c-c1da50b24630
+https://github.com/user-attachments/assets/e39917d0-4cbe-4153-bc8f-aeae2c555c42
 
 ---
 
@@ -37,13 +37,18 @@ Instead of legacy GPT-2 components (learned absolute positional embeddings, Laye
 ## Project Structure
 
 ```text
-├── config.py        # Model dimensions, batch size, learning rate, and MPS device config
-├── tokenizer.py     # Character-level tokenizer builder, encoder, and JSON serializer
-├── dataset.py       # IrishMAN loader with epoch-level random chunk offset shifting
-├── rope.py          # Precomputed RoPE frequencies and split-half rotation helpers
-├── components.py    # CausalSelfAttention, SwiGLUMLP, Block, and ABCTransformer
-├── train.py         # AdamW + warmup/cosine LR schedule, bfloat16 autocast, checkpointing
-└── generate.py      # Autoregressive ABC music generation with temperature & top-k sampling
+src
+├── config.cfg.py       # Model dimensions, batch size, learning rate, and MPS device config
+├── tokenizer.py        # Character-level tokenizer builder, encoder, and JSON serializer
+├── dataset.py          # IrishMAN loader with epoch-level random chunk offset shifting
+├── rope.py             # Precomputed RoPE frequencies and split-half rotation helpers
+├── components.py       # CausalSelfAttention, SwiGLUMLP, Block, and ABCTransformer
+├── train.py            # AdamW + warmup/cosine LR schedule, bfloat16 autocast, checkpointing
+├── generate.py         # Autoregressive ABC music generation with temperature & top-k sampling
+└── extract_weights.py  # A tool to extract weights from checkpoint file
+transformer_data        # Directory to store checkpoints, weights and tokenizer vocabulary
+examples                # Examples of generated tunes
+train_repors            # Dynamic of losses during training
 ```
 
 ---
@@ -56,6 +61,9 @@ Requires Python 3.10+ and PyTorch with Apple Silicon (`mps`) support:
 ```bash
 pip install torch datasets tqdm
 ```
+
+The repository includes the tokenizer data and weights of trained models.
+To quick start go directly to the step 5: **"Generate Tunes"**.
 
 ### 2. Build the Vocabulary
 Downloads `sander-wood/irishman` and saves `tokenizer.json`:
@@ -76,7 +84,15 @@ python train.py
 * **Apple Silicon Acceleration:** Uses `torch.amp.autocast(device_type="mps", dtype=torch.bfloat16)` and gradient clipping (`max_norm = 1.0`).
 * **Cosine Learning Rate Decay:** 3% linear warmup followed by cosine decay down to `10%` of peak LR, with decoupled weight decay (`0.01` on 2D weights only).
 
-### 4. Generate Tunes
+
+### 4. Extract model weights from the checkpoint
+We need only model weights at inference stage. To extract them from a large checpoint file run:
+
+```bash
+python extract_eights.py
+```
+
+### 5. Generate Tunes
 Edit the ABC header prompt in `generate.py` (steering meter `M:`, unit length `L:`, rhythm `R:`, or key `K:`) and run:
 
 ```bash
@@ -96,7 +112,7 @@ K:C
 |"C"
 ```
 
-**Generated Continuation (`best_checkpoint_384_4.8m.pth`, `temperature=0.8`, `top_k=15`):**
+**Generated Continuation (`inference_weights_384_4.8m.pth`, `temperature=0.8`, `top_k=15`):**
 ```abc
 X:3
 T:Tune

@@ -155,7 +155,7 @@ class ABCTransformer(nn.Module):
 
 
 if __name__ == "__main__":
-    from config import block_size, n_embd, n_head, n_layer, tokenizer_file
+    from config.cfg import block_size, n_embd, n_head, n_layer, tokenizer_file
     from tokenizer import CharTokenizer
 
     vocab_size = CharTokenizer.load(tokenizer_file).vocab_size

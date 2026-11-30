@@ -1,5 +1,12 @@
 import torch
-from config import block_size, n_embd, n_head, n_layer, tokenizer_file, checkpoint_file
+from config.cfg import (
+    block_size,
+    n_embd,
+    n_head,
+    n_layer,
+    tokenizer_file,
+    inference_weights_file,
+)
 from tokenizer import CharTokenizer
 from components import ABCTransformer
 
@@ -18,8 +25,14 @@ model = ABCTransformer(
     n_layer=n_layer,
 )
 
-checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=True)
-model.load_state_dict(checkpoint["model_state_dict"])
+# Load weights to a model from checkpoint_file
+# checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=True)
+# model.load_state_dict(checkpoint["model_state_dict"])
+
+# Load weights to a model from inference_weights_file
+inference_weights = torch.load(inference_weights_file, weights_only=True)
+model.load_state_dict(inference_weights)
+
 model.eval()
 
 # prompt_ids = [bos_id]
