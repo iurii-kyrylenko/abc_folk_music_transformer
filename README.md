@@ -2,7 +2,8 @@
 
 A lightweight, decoder-only Transformer trained from scratch in PyTorch to generate symbolic folk music in **ABC notation**. Built with modern architectural upgrades—**Rotary Positional Embeddings (RoPE)**, **RMSNorm**, **SwiGLU**, and **Fused Scaled Dot-Product Attention (SDPA)**—and optimized for **Apple Silicon (MPS / Metal)**.
 
-https://github.com/user-attachments/assets/e39917d0-4cbe-4153-bc8f-aeae2c555c42
+- [▶️&nbsp;&nbsp;Example 1](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)
+- [▶️&nbsp;&nbsp;Example 2](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)
 
 ---
 
@@ -63,7 +64,7 @@ pip install torch datasets tqdm
 ```
 
 The repository includes the tokenizer data and weights of trained models.
-To quick start go directly to the step 5: **"Generate Tunes"**.
+To quick start go directly to the step [**#5: Generate Tunes"**](#5-generate-tunes).
 
 ### 2. Build the Vocabulary
 Downloads `sander-wood/irishman` and saves `tokenizer.json`:
