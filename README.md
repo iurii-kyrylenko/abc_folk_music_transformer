@@ -2,8 +2,15 @@
 
 A lightweight, decoder-only Transformer trained from scratch in PyTorch to generate symbolic folk music in **ABC notation**. Built with modern architectural upgrades—**Rotary Positional Embeddings (RoPE)**, **RMSNorm**, **SwiGLU**, and **Fused Scaled Dot-Product Attention (SDPA)**—and optimized for **Apple Silicon (MPS / Metal)**.
 
-- [▶️&nbsp;&nbsp;Example 1](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)
-- [▶️&nbsp;&nbsp;Example 2](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)
+**Examples**:
+&nbsp;&nbsp;1 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)
+&nbsp;&nbsp;2 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)
+&nbsp;&nbsp;3 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_03.mp3?raw=true)
+&nbsp;&nbsp;4 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_04.mp3?raw=true)
+&nbsp;&nbsp;5 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_05.mp3?raw=true)
+&nbsp;&nbsp;6 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_06.mp3?raw=true)
+&nbsp;&nbsp;7 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_07.mp3?raw=true)
+&nbsp;&nbsp;8 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_08.mp3?raw=true)
 
 ---
 
@@ -40,6 +47,7 @@ Instead of legacy GPT-2 components (learned absolute positional embeddings, Laye
 ```text
 src
 ├── config.cfg.py       # Model dimensions, batch size, learning rate, and MPS device config
+├── api.py              # Web api
 ├── tokenizer.py        # Character-level tokenizer builder, encoder, and JSON serializer
 ├── dataset.py          # IrishMAN loader with epoch-level random chunk offset shifting
 ├── rope.py             # Precomputed RoPE frequencies and split-half rotation helpers
@@ -60,7 +68,7 @@ train_repors            # Dynamic of losses during training
 Requires Python 3.10+ and PyTorch with Apple Silicon (`mps`) support:
 
 ```bash
-pip install torch datasets tqdm
+pip install torch datasets tqdm uvicorn fastapi
 ```
 
 The repository includes the tokenizer data and weights of trained models.
@@ -99,6 +107,15 @@ Edit the ABC header prompt in `generate.py` (steering meter `M:`, unit length `L
 ```bash
 python generate.py
 ```
+
+### 6. Web Interface
+Start web server:
+
+```bash
+PYTHONPATH=src uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+Open page: http://localhost:8000/docs
 
 ---
 
