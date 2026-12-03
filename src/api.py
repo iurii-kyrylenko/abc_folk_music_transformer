@@ -102,6 +102,11 @@ def _run_generation(request: GenerateRequest) -> tuple[str, int]:
     return abc_text, tokens_generated
 
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
 @app.post("/generate", response_model=GenerateResponse)
 def generate_tune(request: GenerateRequest):
     abc_text, tokens_generated = _run_generation(request)
