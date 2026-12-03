@@ -11,6 +11,9 @@ A lightweight, decoder-only Transformer trained from scratch in PyTorch to gener
 &nbsp;&nbsp;6 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_06.mp3?raw=true)
 &nbsp;&nbsp;7 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_07.mp3?raw=true)
 &nbsp;&nbsp;8 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_08.mp3?raw=true)
+&nbsp;&nbsp;9 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_09.mp3?raw=true)
+&nbsp;&nbsp;10 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_10.mp3?raw=true)
+&nbsp;&nbsp;11 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_11.mp3?raw=true)
 
 ---
 
@@ -108,7 +111,7 @@ Edit the ABC header prompt in `generate.py` (steering meter `M:`, unit length `L
 python generate.py
 ```
 
-### 6. Web Interface
+### 6. Web API
 Start web server:
 
 ```bash
@@ -116,6 +119,19 @@ PYTHONPATH=src uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
 Open page: http://localhost:8000/docs
+
+### 7. Containerize
+Build image:
+
+```bash
+ docker build -t folk-abc-api .
+```
+
+Run container:
+
+```bash
+docker run -p 8000:8000 --name folk-api folk-abc-api
+```
 
 ---
 
@@ -146,7 +162,11 @@ K:C
 
 ---
 
-## Rendering ABC to Audio (Optional)
+## Rendering ABC to Audio
+
+There are a lot of online tools, e.g.
+- https://abc.rectanglered.com
+- https://michaeleskin.com/abctools/abctools.html
 
 To convert generated `.abc` tunes into playable MIDI or WAV files on macOS:
 

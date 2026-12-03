@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.DS_Store
+.venv
+venv
+.git
+transformer_data/checkpoint_*.pth
+transformer_data/inference_weights_256_0.8m.pth
+src/config/cfg_256_0.8m.py
+src/config/cfg_384_4.8m.py
+src/dataset.py
+src/extract_weights.py
+src/generate.py
+src/train.py
