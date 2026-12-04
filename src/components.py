@@ -2,11 +2,11 @@ from typing import cast
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from rope import apply_rope, precompute_rope_freqs
+from rope import precompute_rope_freqs, rotate_half
 
 
 class CausalSelfAttention(nn.Module):
-    """Multi-head causal self-attention with RoPE and fused SDPA."""
+    """Multi-head causal self-attention with exact sliding-window RoPE + KV-cache."""
 
     def __init__(self, n_embd: int, n_head: int, block_size: int):
         super().__init__()
@@ -16,12 +16,18 @@ class CausalSelfAttention(nn.Module):
         self.n_head = n_head
         self.n_embd = n_embd
         self.head_dim = n_embd // n_head
+        self.block_size = block_size
 
         cos, sin = precompute_rope_freqs(self.head_dim, block_size)
         self.register_buffer("rope_cos", cos, persistent=False)
         self.register_buffer("rope_sin", sin, persistent=False)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
         B, T, C = x.size()
 
         all_projections: torch.Tensor = self.c_attn(x)
@@ -30,16 +36,36 @@ class CausalSelfAttention(nn.Module):
             for proj in all_projections.split(self.n_embd, dim=2)
         ]
 
-        # Apply Rotary Positional Embeddings to Q and K
-        cos = cast(torch.Tensor, self.rope_cos)[:T]
-        sin = cast(torch.Tensor, self.rope_sin)[:T]
-        q, k = apply_rope(q, k, cos, sin)
+        # 1. Concatenate UNROTATED k and v with cache, then slide window to block_size
+        if past_kv is not None:
+            k = torch.cat([past_kv[0], k], dim=2)
+            v = torch.cat([past_kv[1], v], dim=2)
+            if k.size(2) > self.block_size:
+                k = k[:, :, -self.block_size :, :]
+                v = v[:, :, -self.block_size :, :]
 
-        # Fused causal scaled dot-product attention (optimized for MPS/Metal)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        present_kv = (k, v) if use_cache else None
+
+        # 2. Apply RoPE dynamically over the active window [0 .. k_len - 1]
+        k_len = k.size(2)
+        cos = cast(torch.Tensor, self.rope_cos)[:k_len]
+        sin = cast(torch.Tensor, self.rope_sin)[:k_len]
+
+        # Rotate all cached/current keys to positions [0 .. k_len - 1]
+        k_rot = (k * cos.unsqueeze(0).unsqueeze(0)) + (
+            rotate_half(k) * sin.unsqueeze(0).unsqueeze(0)
+        )
+        # Rotate queries to their matching trailing positions [k_len - T .. k_len - 1]
+        q_cos = cos[-T:].unsqueeze(0).unsqueeze(0)
+        q_sin = sin[-T:].unsqueeze(0).unsqueeze(0)
+        q_rot = (q * q_cos) + (rotate_half(q) * q_sin)
+
+        y = F.scaled_dot_product_attention(
+            q_rot, k_rot, v, is_causal=(past_kv is None and T > 1)
+        )
 
         y = y.transpose(1, 2).contiguous().view(B, T, C)
-        return self.c_proj(y)
+        return self.c_proj(y), present_kv
 
 
 class SwiGLUMLP(nn.Module):
@@ -48,7 +74,6 @@ class SwiGLUMLP(nn.Module):
     def __init__(self, n_embd: int, hidden_dim: int | None = None):
         super().__init__()
         if hidden_dim is None:
-            # Standard ~2.67x expansion rounded to a multiple of 8 for hardware efficiency
             hidden_dim = int(8 * n_embd / 3)
             hidden_dim = ((hidden_dim + 7) // 8) * 8
 
@@ -70,10 +95,18 @@ class Block(nn.Module):
         self.ln_2 = nn.RMSNorm(n_embd)
         self.mlp = SwiGLUMLP(n_embd)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x + self.attn(self.ln_1(x))
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
+        attn_out, present_kv = self.attn(
+            self.ln_1(x), past_kv=past_kv, use_cache=use_cache
+        )
+        x = x + attn_out
         x = x + self.mlp(self.ln_2(x))
-        return x
+        return x, present_kv
 
 
 class ABCTransformer(nn.Module):
@@ -101,8 +134,12 @@ class ABCTransformer(nn.Module):
         self.lm_head = nn.Linear(n_embd, vocab_size, bias=False)
 
     def forward(
-        self, idx: torch.Tensor, targets: torch.Tensor | None = None
-    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        self,
+        idx: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        past_kvs: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
+        use_cache: bool = False,
+    ):
         _, t = idx.size()
         assert (
             t <= self.block_size
@@ -112,11 +149,14 @@ class ABCTransformer(nn.Module):
         wte_layer = cast(nn.Embedding, self.transformer.wte)
         ln_f_layer = cast(nn.RMSNorm, self.transformer.ln_f)
 
-        # RoPE injects position inside attention, so only token embeddings are needed here
-        x: torch.Tensor = wte_layer(idx)  # (B, T, C)
+        x: torch.Tensor = wte_layer(idx)
+        new_kvs = [] if use_cache else None
 
-        for block in hidden_blocks:
-            x = block(x)
+        for i, block in enumerate(hidden_blocks):
+            layer_past = past_kvs[i] if past_kvs is not None else None
+            x, present_kv = block(x, past_kv=layer_past, use_cache=use_cache)
+            if use_cache and new_kvs is not None:
+                new_kvs.append(present_kv)
 
         x = ln_f_layer(x)
         logits: torch.Tensor = self.lm_head(x)
@@ -128,9 +168,11 @@ class ABCTransformer(nn.Module):
                 targets.view(-1),
             )
 
+        if use_cache:
+            return logits, loss, new_kvs
         return logits, loss
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def generate(
         self,
         idx: torch.Tensor,
@@ -139,18 +181,27 @@ class ABCTransformer(nn.Module):
         temperature: float = 0.8,
         top_k: int | None = 15,
     ) -> torch.Tensor:
+        # 1. Prefill: Process initial prompt once and build KV-cache
+        idx_cond = idx[:, -self.block_size :]
+        logits, _, past_kvs = self.forward(idx_cond, use_cache=True)
+
         for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.block_size :]
-            logits, _ = self.forward(idx_cond)
-            logits = logits[:, -1, :] / temperature
+            logits_step = logits[:, -1, :] / temperature
             if top_k is not None:
-                v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
-                logits[logits < v[:, [-1]]] = float("-inf")
-            probs = F.softmax(logits, dim=-1)
+                v, _ = torch.topk(logits_step, min(top_k, logits_step.size(-1)))
+                logits_step[logits_step < v[:, [-1]]] = float("-inf")
+            probs = F.softmax(logits_step, dim=-1)
             idx_next = torch.multinomial(probs, num_samples=1)
             idx = torch.cat((idx, idx_next), dim=1)
+
             if idx_next.item() == eos_id:
                 break
+
+            # 2. Decode: Pass ONLY the single newly generated token
+            logits, _, past_kvs = self.forward(
+                idx_next, past_kvs=past_kvs, use_cache=True
+            )
+
         return idx
 
 
