@@ -4,6 +4,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 from rope import precompute_rope_freqs, rotate_half
 
+KVCache = list[tuple[torch.Tensor, torch.Tensor]]
+ModelOut = tuple[torch.Tensor, torch.Tensor, KVCache]
+
 
 class CausalSelfAttention(nn.Module):
     """Multi-head causal self-attention with exact sliding-window RoPE + KV-cache."""
@@ -150,7 +153,7 @@ class ABCTransformer(nn.Module):
         ln_f_layer = cast(nn.RMSNorm, self.transformer.ln_f)
 
         x: torch.Tensor = wte_layer(idx)
-        new_kvs = [] if use_cache else None
+        new_kvs: KVCache | None = [] if use_cache else None
 
         for i, block in enumerate(hidden_blocks):
             layer_past = past_kvs[i] if past_kvs is not None else None
@@ -181,9 +184,9 @@ class ABCTransformer(nn.Module):
         temperature: float = 0.8,
         top_k: int | None = 15,
     ) -> torch.Tensor:
-        # 1. Prefill: Process initial prompt once and build KV-cache
+        # Prefill: Process initial prompt once and build KV-cache
         idx_cond = idx[:, -self.block_size :]
-        logits, _, past_kvs = self.forward(idx_cond, use_cache=True)
+        logits, _, past_kvs = cast(ModelOut, self.forward(idx_cond, use_cache=True))
 
         for _ in range(max_new_tokens):
             logits_step = logits[:, -1, :] / temperature
@@ -197,9 +200,9 @@ class ABCTransformer(nn.Module):
             if idx_next.item() == eos_id:
                 break
 
-            # 2. Decode: Pass ONLY the single newly generated token
-            logits, _, past_kvs = self.forward(
-                idx_next, past_kvs=past_kvs, use_cache=True
+            #  Decode: Pass ONLY the single newly generated token
+            logits, _, past_kvs = cast(
+                ModelOut, self.forward(idx_next, past_kvs=past_kvs, use_cache=True)
             )
 
         return idx
