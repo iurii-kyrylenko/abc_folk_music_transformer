@@ -3,18 +3,18 @@
 A lightweight, decoder-only Transformer trained from scratch in PyTorch to generate symbolic folk music in **ABC notation**. Built with modern architectural upgrades—**Rotary Positional Embeddings (RoPE)**, **RMSNorm**, **SwiGLU**, and **Fused Scaled Dot-Product Attention (SDPA)**—and optimized for **Apple Silicon (MPS / Metal)**.
 
 **Examples**:
-&nbsp;&nbsp;1 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)
-&nbsp;&nbsp;2 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)
-&nbsp;&nbsp;3 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_03.mp3?raw=true)
-&nbsp;&nbsp;4 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_04.mp3?raw=true)
-&nbsp;&nbsp;5 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_05.mp3?raw=true)
-&nbsp;&nbsp;6 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_06.mp3?raw=true)
-&nbsp;&nbsp;7 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_07.mp3?raw=true)
-&nbsp;&nbsp;8 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_08.mp3?raw=true)
-&nbsp;&nbsp;9 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_09.mp3?raw=true)
-&nbsp;&nbsp;10 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_10.mp3?raw=true)
-&nbsp;&nbsp;11 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_11.mp3?raw=true)
-&nbsp;&nbsp;12 [▷](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_12.mp3?raw=true)
+&nbsp;&nbsp;[01](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)
+&nbsp;&nbsp;[02](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)
+&nbsp;&nbsp;[03](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_03.mp3?raw=true)
+&nbsp;&nbsp;[04](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_04.mp3?raw=true)
+&nbsp;&nbsp;[05](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_05.mp3?raw=true)
+&nbsp;&nbsp;[06](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_06.mp3?raw=true)
+&nbsp;&nbsp;[07](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_07.mp3?raw=true)
+&nbsp;&nbsp;[08](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_08.mp3?raw=true)
+&nbsp;&nbsp;[09](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_09.mp3?raw=true)
+&nbsp;&nbsp;[10](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_10.mp3?raw=true)
+&nbsp;&nbsp;[11](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_11.mp3?raw=true)
+&nbsp;&nbsp;[12](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_12.mp3?raw=true)
 
 ---
 
@@ -121,11 +121,24 @@ PYTHONPATH=src uvicorn api:app --host 0.0.0.0 --port 8000
 
 Open page: http://localhost:8000/docs
 
+To test `/generate-stream` endpoit run:
+
+```bash
+ curl -N -X POST "http://localhost:8000/generate-stream" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "prompt": "X:3\nT:Tune\nM:3/4\nQ:1/4=200\nK:C\n|:\"C\"",
+        "max_new_tokens": 1000,
+        "temperature": 0.8,
+        "top_k": 15
+      }'
+```
+
 ### 7. Containerize
 Build image:
 
 ```bash
- docker build -t folk-abc-api .
+docker build -t folk-abc-api .
 ```
 
 Run container:

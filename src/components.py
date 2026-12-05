@@ -8,6 +8,19 @@ KVCache = list[tuple[torch.Tensor, torch.Tensor]]
 ModelOut = tuple[torch.Tensor, torch.Tensor, KVCache]
 
 
+class RMSNorm(nn.Module):
+    """ONNX-compatible RMSNorm matching nn.RMSNorm state_dict keys ('weight')."""
+
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        norm = torch.rsqrt(x.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        return x * norm * self.weight
+
+
 class CausalSelfAttention(nn.Module):
     """Multi-head causal self-attention with exact sliding-window RoPE + KV-cache."""
 
@@ -39,17 +52,17 @@ class CausalSelfAttention(nn.Module):
             for proj in all_projections.split(self.n_embd, dim=2)
         ]
 
-        # 1. Concatenate UNROTATED k and v with cache, then slide window to block_size
+        # Concatenate UNROTATED k and v with cache, then slide window to block_size
         if past_kv is not None:
             k = torch.cat([past_kv[0], k], dim=2)
             v = torch.cat([past_kv[1], v], dim=2)
-            if k.size(2) > self.block_size:
-                k = k[:, :, -self.block_size :, :]
-                v = v[:, :, -self.block_size :, :]
+            # Unconditional slice so ONNX always exports the 384-token window cap
+            k = k[:, :, -self.block_size :, :]
+            v = v[:, :, -self.block_size :, :]
 
         present_kv = (k, v) if use_cache else None
 
-        # 2. Apply RoPE dynamically over the active window [0 .. k_len - 1]
+        # Apply RoPE dynamically over the active window [0 .. k_len - 1]
         k_len = k.size(2)
         cos = cast(torch.Tensor, self.rope_cos)[:k_len]
         sin = cast(torch.Tensor, self.rope_sin)[:k_len]
@@ -93,9 +106,9 @@ class Block(nn.Module):
 
     def __init__(self, n_embd: int, n_head: int, block_size: int):
         super().__init__()
-        self.ln_1 = nn.RMSNorm(n_embd)
+        self.ln_1 = RMSNorm(n_embd)
         self.attn = CausalSelfAttention(n_embd, n_head, block_size)
-        self.ln_2 = nn.RMSNorm(n_embd)
+        self.ln_2 = RMSNorm(n_embd)
         self.mlp = SwiGLUMLP(n_embd)
 
     def forward(
@@ -131,7 +144,7 @@ class ABCTransformer(nn.Module):
                 h=nn.ModuleList(
                     [Block(n_embd, n_head, block_size) for _ in range(n_layer)]
                 ),
-                ln_f=nn.RMSNorm(n_embd),
+                ln_f=RMSNorm(n_embd),
             )
         )
         self.lm_head = nn.Linear(n_embd, vocab_size, bias=False)
@@ -150,7 +163,7 @@ class ABCTransformer(nn.Module):
 
         hidden_blocks = cast(nn.ModuleList, self.transformer.h)
         wte_layer = cast(nn.Embedding, self.transformer.wte)
-        ln_f_layer = cast(nn.RMSNorm, self.transformer.ln_f)
+        ln_f_layer = cast(RMSNorm, self.transformer.ln_f)
 
         x: torch.Tensor = wte_layer(idx)
         new_kvs: KVCache | None = [] if use_cache else None
