@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from config.cfg import tokenizer_file
 
 SPECIAL_TOKENS = ["<bos>", "<eos>", "<pad>"]
 
@@ -59,6 +58,7 @@ def encode_corpus(corpus: list[str], tokenizer: CharTokenizer) -> list[int]:
 
 if __name__ == "__main__":
     import datasets as hfds
+    from config.cfg import tokenizer_file
 
     raw_dataset = hfds.load_dataset("sander-wood/irishman")
     train_corpus: list[str] = raw_dataset["train"][:]["abc notation"]

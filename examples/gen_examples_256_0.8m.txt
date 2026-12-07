@@ -1,7 +1,6 @@
 == 1 ==
 
 prompt = 'X:3\nT:Tune\nM:4/4\nK:C\n|"C"'
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 ----------------------
 X:3
 T:Tune
@@ -103,7 +102,6 @@ K:C
 == 2 ==
 
 prompt = 'X:3\nT:Tune\nM:3/4\nK:C\n|"C"'
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 ----------------------
 X:3
 T:Tune
@@ -175,7 +173,6 @@ K:Emin
 "G"B3B BABc|d3c B2"B7"A2|"Em"G2B2"B"F2B2|"Em"E4 E2z2|
 "B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2G2"D"A2A2|"G"B4 B2z2|
 "B"F3F BAGF|"Em"EFGE "B"F2F2|"Em"G2B2"B"F2B2|"Em"E3F GABc|:"""
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 ----------------------
 X:1
 T:Ukraine National Anthem
@@ -207,7 +204,6 @@ K:Emin
 == 4 ==
 
 prompt_ids = [bos_id]
-context = torch.tensor([prompt_ids], dtype=torch.long)
 ----------------------
 X:14046
 L:1/8

@@ -1,7 +1,6 @@
 == 1 ==
 
 prompt = 'X:3\nT:Tune\nM:4/4\nK:C\n|"C"'
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 ----------------------
 X:3
 T:Tune
@@ -102,7 +101,6 @@ K:C
 == 2 ==
 
 prompt = 'X:3\nT:Tune\nM:3/4\nK:C\n|"C"'
-context = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long)
 ----------------------
 X:3
 T:Tune
