@@ -64,8 +64,9 @@ if __name__ == "__main__":
     wrapper = OnnxKVCacheWrapper(base_model)
     head_dim = n_embd // n_head
 
-    # Dummy inputs with dynamic seq_len and past_len (tested with past_len > 0 so concat ops trace)
-    dummy_idx = torch.zeros((1, 1), dtype=torch.long)
+    # Use seq_len=8 (> 1) so dynamic T slicing/broadcasting is not constant-folded to 1
+    dummy_idx = torch.zeros((1, 8), dtype=torch.long)
+
     dummy_past_k = torch.zeros((n_layer, 1, n_head, 4, head_dim), dtype=torch.float32)
     dummy_past_v = torch.zeros((n_layer, 1, n_head, 4, head_dim), dtype=torch.float32)
 

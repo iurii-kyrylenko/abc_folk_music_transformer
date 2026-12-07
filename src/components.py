@@ -76,9 +76,18 @@ class CausalSelfAttention(nn.Module):
         q_sin = sin[-T:].unsqueeze(0).unsqueeze(0)
         q_rot = (q * q_cos) + (rotate_half(q) * q_sin)
 
-        y = F.scaled_dot_product_attention(
-            q_rot, k_rot, v, is_causal=(past_kv is None and T > 1)
-        )
+        # Explicit causal attention (unconditional so ONNX always exports the mask)
+        scale = 1.0 / (self.head_dim**0.5)
+        att = torch.matmul(q_rot, k_rot.transpose(-2, -1)) * scale
+
+        k_len = k_rot.size(2)
+        q_pos = torch.arange(k_len - T, k_len, device=x.device).unsqueeze(1)  # (T, 1)
+        k_pos = torch.arange(0, k_len, device=x.device).unsqueeze(0)  # (1, k_len)
+        causal_mask = k_pos <= q_pos  # (T, k_len)
+
+        att = att.masked_fill(~causal_mask, float("-inf"))
+        att = F.softmax(att, dim=-1)
+        y = torch.matmul(att, v)
 
         y = y.transpose(1, 2).contiguous().view(B, T, C)
         return self.c_proj(y), present_kv
