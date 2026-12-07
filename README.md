@@ -3,18 +3,18 @@
 A lightweight, decoder-only Transformer trained from scratch in PyTorch to generate symbolic folk music in **ABC notation**. Built with modern architectural upgrades—**Rotary Positional Embeddings (RoPE)**, **RMSNorm**, **SwiGLU**, and **Sliding-Window KV-Caching**—trained on **Apple Silicon (MPS / Metal)** and exported to **INT8-quantized ONNX Runtime** for fast, dependency-light CPU inference.
 
 **Generated examples, converted to mp3**:\
-[01](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_01.mp3?raw=true)&nbsp;
-[02](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_02.mp3?raw=true)&nbsp;
-[03](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_03.mp3?raw=true)&nbsp;
-[04](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_04.mp3?raw=true)&nbsp;
-[05](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_05.mp3?raw=true)&nbsp;
-[06](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_06.mp3?raw=true)&nbsp;
-[07](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_07.mp3?raw=true)&nbsp;
-[08](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_08.mp3?raw=true)&nbsp;
-[09](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_09.mp3?raw=true)&nbsp;
-[10](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_10.mp3?raw=true)&nbsp;
-[11](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_11.mp3?raw=true)&nbsp;
-[12](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/example_12.mp3?raw=true)&nbsp;
+[01](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/01.mp3?raw=true)&nbsp;
+[02](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/02.mp3?raw=true)&nbsp;
+[03](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/03.mp3?raw=true)&nbsp;
+[04](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/04.mp3?raw=true)&nbsp;
+[05](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/05.mp3?raw=true)&nbsp;
+[06](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/06.mp3?raw=true)&nbsp;
+[07](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/07.mp3?raw=true)&nbsp;
+[08](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/08.mp3?raw=true)&nbsp;
+[09](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/09.mp3?raw=true)&nbsp;
+[10](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/10.mp3?raw=true)&nbsp;
+[11](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/11.mp3?raw=true)&nbsp;
+[12](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/12.mp3?raw=true)&nbsp;
 
 ---
 
@@ -81,7 +81,7 @@ src
 ├── eval_onnx.py        # Evaluates validation cross-entropy loss across PyTorch FP32, ONNX FP32, and ONNX INT8
 └── benchmark.py        # Benchmarks single-thread CPU throughput with and without KV-caching
 transformer_data        # Directory for checkpoints, PyTorch/ONNX weights, and tokenizer vocabulary
-examples                # Examples of generated tunes (MP3)
+examples                # Examples of generated tunes
 train_reports           # Training and validation loss logs
 ```
 
