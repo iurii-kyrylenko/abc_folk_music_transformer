@@ -14,7 +14,8 @@ A lightweight, decoder-only Transformer trained from scratch in PyTorch to gener
 [09](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/09.mp3?raw=true)&nbsp;
 [10](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/10.mp3?raw=true)&nbsp;
 [11](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/11.mp3?raw=true)&nbsp;
-[12](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/12.mp3?raw=true)&nbsp;
+[12](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/12.mp3?raw=true)<br>
+[A Jingle Bells Variation](https://cdn.jsdelivr.net/gh/iurii-kyrylenko/abc_folk_music_transformer@main/examples/mp3/13.mp3?raw=true)
 
 ---
 
@@ -164,9 +165,10 @@ curl -N -X POST "http://localhost:8000/generate-stream" \
   -H "Content-Type: application/json" \
   -d '{
         "prompt": "X:3\nT:Tune\nM:3/4\nQ:1/4=200\nK:C\n|:\"C\"",
-        "max_new_tokens": 500,
+        "max_new_tokens": 1500,
         "temperature": 0.8,
-        "top_k": 15
+        "top_k": 15,
+        "seed": 1
       }'
 ```
 

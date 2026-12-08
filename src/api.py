@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 import numpy as np
+from numpy.random import Generator
 import onnxruntime as ort
 from pydantic import BaseModel, Field
 
@@ -72,6 +73,7 @@ class GenerateRequest(BaseModel):
     max_new_tokens: int = Field(default=500, ge=1, le=2048)
     temperature: float = Field(default=0.8, gt=0.0, le=2.0)
     top_k: int | None = Field(default=15, ge=1)
+    seed: int | None = Field(default=None, ge=0, examples=[None])
 
 
 class GenerateResponse(BaseModel):
@@ -80,7 +82,7 @@ class GenerateResponse(BaseModel):
 
 
 def _sample_next_token(
-    logits: np.ndarray, temperature: float, top_k: int | None
+    rng: Generator, logits: np.ndarray, temperature: float, top_k: int | None
 ) -> int:
     """Fast NumPy temperature + top-k sampling on 1D logits array."""
     scaled = logits / temperature
@@ -90,12 +92,12 @@ def _sample_next_token(
         top_logits -= np.max(top_logits)
         probs = np.exp(top_logits)
         probs /= np.sum(probs)
-        return int(np.random.choice(top_idx, p=probs))
+        return int(rng.choice(top_idx, p=probs))
 
     scaled -= np.max(scaled)
     probs = np.exp(scaled)
     probs /= np.sum(probs)
-    return int(np.random.choice(len(scaled), p=probs))
+    return int(rng.choice(len(scaled), p=probs))
 
 
 def _run_generation(request: GenerateRequest) -> tuple[str, int]:
@@ -127,10 +129,15 @@ def _run_generation(request: GenerateRequest) -> tuple[str, int]:
             None, {"idx": idx, "past_k": past_k, "past_v": past_v}
         )
 
+        rng = np.random.default_rng(request.seed)
+
         # 2. Decode phase: 1 token per step
         for _ in range(request.max_new_tokens):
             next_id = _sample_next_token(
-                cast(np.ndarray, logits)[0, -1, :], request.temperature, request.top_k
+                rng=rng,
+                logits=cast(np.ndarray, logits)[0, -1, :],
+                temperature=request.temperature,
+                top_k=request.top_k,
             )
             generated_ids.append(next_id)
             if next_id == eos_id:
@@ -189,9 +196,14 @@ def _stream_tokens(request: GenerateRequest, prompt_ids: list[int]):
         None, {"idx": idx, "past_k": past_k, "past_v": past_v}
     )
 
+    rng = np.random.default_rng(request.seed)
+
     for _ in range(request.max_new_tokens):
         next_id = _sample_next_token(
-            cast(np.ndarray, logits)[0, -1, :], request.temperature, request.top_k
+            rng=rng,
+            logits=cast(np.ndarray, logits)[0, -1, :],
+            temperature=request.temperature,
+            top_k=request.top_k,
         )
         if next_id == eos_id:
             break
